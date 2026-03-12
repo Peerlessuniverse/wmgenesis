@@ -5,11 +5,11 @@ import { Share2, MessageSquare, Award, ArrowRight, BookOpen, Star, ShieldCheck }
 import bookCover from '../assets/book-cover.png';
 
 interface WatchViewProps {
-  onDonate: () => void;
+  onFreeGift: () => void;
   onAffiliate: () => void;
 }
 
-export const WatchView: React.FC<WatchViewProps> = ({ onDonate, onAffiliate }) => {
+export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate }) => {
   const [showDelayedContent, setShowDelayedContent] = useState(false);
   const [isPaying, setIsPaying] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
@@ -283,7 +283,7 @@ export const WatchView: React.FC<WatchViewProps> = ({ onDonate, onAffiliate }) =
         </AnimatePresence>
 
         <button
-          onClick={onAffiliate}
+          onClick={() => window.open('/affiliate', '_blank')}
           className="mt-24 text-xs font-black uppercase tracking-[0.3em] text-white/20 hover:text-cosmic-yellow transition-colors pb-12"
         >
           Peluang Afiliasi

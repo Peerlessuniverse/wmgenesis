@@ -9,6 +9,7 @@ interface LandingViewProps {
   isSubmitted: boolean;
   onSubmit: (e: React.FormEvent) => void;
   onShowTrailer: () => void;
+  onViewChange: (view: string) => void;
 }
 
 export const LandingView: React.FC<LandingViewProps> = ({
@@ -16,7 +17,8 @@ export const LandingView: React.FC<LandingViewProps> = ({
   setEmail,
   isSubmitted,
   onSubmit,
-  onShowTrailer
+  onShowTrailer,
+  onViewChange
 }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -236,10 +238,10 @@ export const LandingView: React.FC<LandingViewProps> = ({
               SAMPAHKU: WASTE MANAGEMENT GENESIS
             </div>
             <nav className="flex flex-wrap justify-center gap-8 text-sm font-bold uppercase tracking-widest">
-              <a href="#" className="hover:text-cosmic-yellow transition-colors">Tentang Kami</a>
-              <a href="#" className="hover:text-cosmic-yellow transition-colors">Misi Kami</a>
-              <a href="#" className="hover:text-cosmic-yellow transition-colors">Syarat</a>
-              <a href="#" className="hover:text-cosmic-yellow transition-colors">Privasi</a>
+              <button onClick={() => onViewChange('about')} className="hover:text-cosmic-yellow transition-colors">Tentang Kami</button>
+              <button onClick={() => onViewChange('mission')} className="hover:text-cosmic-yellow transition-colors">Misi Kami</button>
+              <button onClick={() => onViewChange('terms')} className="hover:text-cosmic-yellow transition-colors">Syarat</button>
+              <button onClick={() => onViewChange('privacy')} className="hover:text-cosmic-yellow transition-colors">Privasi</button>
             </nav>
           </div>
 

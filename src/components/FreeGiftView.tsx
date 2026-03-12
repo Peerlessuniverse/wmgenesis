@@ -4,12 +4,12 @@ import { CheckCircle2, ArrowRight, Star, MessageSquare, Download, ShieldCheck, Z
 import ebookCover from '../assets/ebook-bau-sampah.png';
 import testimonies from '../assets/testimonies.png';
 
-interface DonateViewProps {
+interface FreeGiftViewProps {
   onBack: () => void;
   onAffiliate: () => void;
 }
 
-export const DonateView: React.FC<DonateViewProps> = ({ onBack, onAffiliate }) => {
+export const FreeGiftView: React.FC<FreeGiftViewProps> = ({ onBack, onAffiliate }) => {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -47,10 +47,10 @@ export const DonateView: React.FC<DonateViewProps> = ({ onBack, onAffiliate }) =
               <Zap className="w-4 h-4" /> Ebook Gratis Eksklusif
             </div>
             <h1 className="text-4xl md:text-6xl font-black mb-6 leading-[1.1] tracking-tighter text-forest-dark">
-              Bosan Dengan <span className="text-forest-green italic">Bau Tak Sedap</span> Di Dapur Anda?
+              Sistem <span className="text-forest-green italic">Masuk Akal</span> Untuk Orang Sibuk.
             </h1>
             <p className="text-xl text-forest-dark/70 mb-10 leading-relaxed font-medium">
-              Dapatkan checklist praktis 3 hari untuk menghilangkan bau sampah dapur secara permanen. Tanpa alat mahal, tanpa bahan kimia berbahaya.
+              Ubah pola hidup Anda tanpa harus mengorbankan waktu berharga. Dapatkan sistem pengelolaan yang efisien dan praktis dari Genesis Network.
             </p>
 
             <div className="space-y-4 mb-12">

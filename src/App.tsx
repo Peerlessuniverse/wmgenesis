@@ -6,11 +6,15 @@
 import React, { useState, useEffect } from 'react';
 import { LandingView } from './components/LandingView';
 import { WatchView } from './components/WatchView';
-import { DonateView } from './components/DonateView';
+import { FreeGiftView } from './components/FreeGiftView';
 import { AffiliateView } from './components/AffiliateView';
+import { AboutView } from './components/AboutView';
+import { MissionView } from './components/MissionView';
+import { TermsView } from './components/TermsView';
+import { PrivacyView } from './components/PrivacyView';
 import { CookieBanner, ExitPopup, TrailerModal } from './components/Shared';
 
-type ViewState = 'landing' | 'watch' | 'donate' | 'affiliate';
+type ViewState = 'landing' | 'watch' | 'freegift' | 'affiliate' | 'about' | 'mission' | 'terms' | 'privacy';
 
 export default function App() {
   const [view, setView] = useState<ViewState>('landing');
@@ -30,7 +34,7 @@ export default function App() {
 
     // Exit intent detection
     const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY < 10 && !hasExited && !isSubmitted && view === 'landing') {
+      if (e.clientY < 10 && !hasExited && !isSubmitted && (view === 'landing' || view === 'watch')) {
         setShowExitPopup(true);
         setHasExited(true);
       }
@@ -64,19 +68,27 @@ export default function App() {
       case 'watch':
         return (
           <WatchView 
-            onDonate={() => setView('donate')} 
+            onFreeGift={() => setView('freegift')} 
             onAffiliate={() => setView('affiliate')} 
           />
         );
-      case 'donate':
+      case 'freegift':
         return (
-          <DonateView 
+          <FreeGiftView 
             onBack={() => setView('watch')} 
             onAffiliate={() => setView('affiliate')}
           />
         );
       case 'affiliate':
         return <AffiliateView onBack={() => setView('watch')} />;
+      case 'about':
+        return <AboutView onBack={() => setView('landing')} />;
+      case 'mission':
+        return <MissionView onBack={() => setView('landing')} />;
+      case 'terms':
+        return <TermsView onBack={() => setView('landing')} />;
+      case 'privacy':
+        return <PrivacyView onBack={() => setView('landing')} />;
       default:
         return (
           <LandingView 
@@ -85,6 +97,7 @@ export default function App() {
             isSubmitted={isSubmitted}
             onSubmit={handleSubmit}
             onShowTrailer={() => setShowTrailer(true)}
+            onViewChange={(v) => setView(v as ViewState)}
           />
         );
     }
@@ -105,6 +118,10 @@ export default function App() {
         email={email} 
         setEmail={setEmail} 
         onSubmit={handleSubmit} 
+        onFreeGift={() => {
+          setView('freegift');
+          setShowExitPopup(false);
+        }}
         onClose={() => setShowExitPopup(false)} 
       />
       
