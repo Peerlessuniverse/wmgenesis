@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Info, Mail } from 'lucide-react';
+import { X, Info, Mail, ArrowRight } from 'lucide-react';
 
 import wasteMountain from '../assets/waste-mountain.png';
 
