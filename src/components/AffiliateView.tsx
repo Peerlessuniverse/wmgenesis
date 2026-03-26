@@ -112,7 +112,7 @@ export const AffiliateView: React.FC<AffiliateViewProps> = ({ onBack }) => {
                 required
                 value={affiliateData.name}
                 onChange={e => setAffiliateData({ ...affiliateData, name: e.target.value })}
-                className="w-full p-5 bg-white rounded-3xl border border-forest-dark/5 focus:ring-4 focus:ring-cosmic-yellow/20 outline-none transition-all shadow-xl shadow-forest-dark/5"
+                className="w-full p-5 bg-white text-forest-dark rounded-3xl border border-forest-dark/5 focus:ring-4 focus:ring-cosmic-yellow/20 outline-none transition-all shadow-xl shadow-forest-dark/5"
                 placeholder="Masukkan nama Anda..."
               />
             </div>
@@ -123,13 +123,13 @@ export const AffiliateView: React.FC<AffiliateViewProps> = ({ onBack }) => {
                 required
                 value={affiliateData.email}
                 onChange={e => setAffiliateData({ ...affiliateData, email: e.target.value })}
-                className="w-full p-5 bg-white rounded-3xl border border-forest-dark/5 focus:ring-4 focus:ring-cosmic-yellow/20 outline-none transition-all shadow-xl shadow-forest-dark/5"
+                className="w-full p-5 bg-white text-forest-dark rounded-3xl border border-forest-dark/5 focus:ring-4 focus:ring-cosmic-yellow/20 outline-none transition-all shadow-xl shadow-forest-dark/5"
                 placeholder="email@bisnis.com"
               />
             </div>
             <div className="space-y-2">
               <label className="text-[10px] font-black uppercase tracking-[0.2em] text-forest-dark/30 ml-2">Metode Penarikan</label>
-              <select aria-label="Metode Penarikan" className="w-full p-5 bg-white rounded-3xl border border-forest-dark/5 focus:ring-4 focus:ring-cosmic-yellow/20 outline-none transition-all shadow-xl shadow-forest-dark/5 appearance-none">
+              <select aria-label="Metode Penarikan" className="w-full p-5 bg-white text-forest-dark rounded-3xl border border-forest-dark/5 focus:ring-4 focus:ring-cosmic-yellow/20 outline-none transition-all shadow-xl shadow-forest-dark/5 appearance-none">
                 <option>Mayar Wallet (Instan)</option>
                 <option>Bank Transfer (BCA/Mandiri)</option>
                 <option>E-Wallet (OVO/Gopay)</option>

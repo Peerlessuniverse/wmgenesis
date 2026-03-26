@@ -176,7 +176,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
             {[
               {
                 icon: <Globe className="w-10 h-10" />,
-                title: "Restorasi Global",
+                title: "Restorasi Kesadaran",
                 desc: "Temukan bagaimana ekosistem dibangun kembali dari nol menggunakan pengelolaan limbah biologis."
               },
               {
@@ -250,7 +250,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
           <div className="max-w-4xl mx-auto text-center text-xs leading-relaxed opacity-40">
             <p className="mb-4">© 2026 - Waste Management Genesis™ - Hak Cipta Dilindungi Undang-Undang</p>
             <p>
-              Misi kami adalah Pengelolaan dan Pengolahan limbah yang harus Seimbang, Sinergis, dan Selaras berkelanjutan untuk semua. Informasi dan sumber daya yang dibagikan oleh Waste Management Genesis hanya untuk tujuan informasi dan tidak dimaksudkan untuk menggantikan konsultasi lingkungan profesional. Ulasan dan testimoni dari pendekatan tertentu mewakili pengalaman individu dan kami tidak menjamin hasil spesifik apa pun untuk situasi spesifik Anda.
+              Misi kami adalah Pengelolaan dan Pengolahan limbah yang seharusnya berpegang pada prinsip Seimbang, Sinergis, dan Selaras berkelanjutan untuk semua. Informasi dan sumber daya yang dibagikan oleh Waste Management Genesis hanya untuk tujuan informasi dan tidak dimaksudkan untuk menggantikan konsultasi lingkungan profesional. Ulasan dan testimoni dari pendekatan tertentu mewakili pengalaman individu dan kami tidak menjamin hasil spesifik apa pun untuk situasi spesifik Anda.
             </p>
           </div>
         </div>
