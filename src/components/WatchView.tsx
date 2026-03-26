@@ -21,6 +21,12 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
   });
 
   useEffect(() => {
+    // Check if user already saw the content before
+    const hasVisited = localStorage.getItem('wmg_watch_visited') === 'true';
+    if (hasVisited) {
+      setShowDelayedContent(true);
+    }
+
     // Timer for countdown
     const timer = setInterval(() => {
       setTimeLeft(prev => {
@@ -47,14 +53,18 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
       });
     }, 1000);
 
-    // Delay showing content for 1 minute (60000ms)
-    const delayTimer = setTimeout(() => {
-      setShowDelayedContent(true);
-    }, 60000);
+    // Delay showing content for 1 minute (60000ms) only for first-time visitors
+    let delayTimer: any;
+    if (!hasVisited) {
+      delayTimer = setTimeout(() => {
+        setShowDelayedContent(true);
+        localStorage.setItem('wmg_watch_visited', 'true');
+      }, 60000);
+    }
 
     return () => {
       clearInterval(timer);
-      clearTimeout(delayTimer);
+      if (delayTimer) clearTimeout(delayTimer);
     };
   }, []);
 
@@ -135,25 +145,27 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
         </div>
 
         {/* Countdown Section */}
-        <div className="flex flex-col items-center mb-20">
-          <p className="text-xl font-bold mb-8 text-white/80">Waktu Pemutaran Gratis akan berakhir dalam:</p>
+        {!showDelayedContent && (
+          <div className="flex flex-col items-center mb-20">
+            <p className="text-xl font-bold mb-8 text-white/80">Waktu Pemutaran Gratis akan berakhir dalam:</p>
 
-          <div className="flex gap-3 md:gap-6">
-            {[
-              { label: 'days', value: timeLeft.days },
-              { label: 'hours', value: timeLeft.hours },
-              { label: 'mins', value: timeLeft.minutes },
-              { label: 'secs', value: timeLeft.seconds }
-            ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center">
-                <div className="w-16 h-16 md:w-24 md:h-24 bg-white/5 backdrop-blur-md border border-white/10 text-cosmic-yellow rounded-2xl flex items-center justify-center text-3xl md:text-5xl font-black mb-3 shadow-xl">
-                  {item.value.toString().padStart(2, '0')}
+            <div className="flex gap-3 md:gap-6">
+              {[
+                { label: 'days', value: timeLeft.days },
+                { label: 'hours', value: timeLeft.hours },
+                { label: 'mins', value: timeLeft.minutes },
+                { label: 'secs', value: timeLeft.seconds }
+              ].map((item, i) => (
+                <div key={i} className="flex flex-col items-center">
+                  <div className="w-16 h-16 md:w-24 md:h-24 bg-white/5 backdrop-blur-md border border-white/10 text-cosmic-yellow rounded-2xl flex items-center justify-center text-3xl md:text-5xl font-black mb-3 shadow-xl">
+                    {item.value.toString().padStart(2, '0')}
+                  </div>
+                  <span className="text-[10px] md:text-xs font-black text-white/40 uppercase tracking-[0.2em]">{item.label}</span>
                 </div>
-                <span className="text-[10px] md:text-xs font-black text-white/40 uppercase tracking-[0.2em]">{item.label}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Delayed Content Section */}
         <AnimatePresence>
@@ -192,10 +204,10 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
                 <div className="p-10 rounded-[2.5rem] bg-forest-green/10 border border-forest-green/20 relative overflow-hidden group">
                   <div className="absolute top-0 right-0 w-32 h-32 bg-cosmic-yellow/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
                   <h3 className="text-2xl font-black mb-6 flex items-center gap-3">
-                    <Award className="text-cosmic-yellow w-8 h-8" /> Catatan Sutradara
+                    <Award className="text-cosmic-yellow w-8 h-8" /> Catatan Penulis
                   </h3>
                   <p className="text-white/60 italic text-lg leading-relaxed font-light">
-                    "Kami ingin menunjukkan bahwa setiap individu memiliki kekuatan untuk menjadi agen perubahan. Genesis bukan hanya tentang sampah, ini tentang bagaimana kita melihat dunia sebagai satu ekosistem yang saling terhubung."
+                    "Kami ingin menunjukkan bahwa setiap individu memiliki kekuatan untuk menjadi agen perubahan. Tayangan ini bukan hanya tentang sampah, ini tentang bagaimana kita melihat dunia sebagai satu ekosistem yang saling terhubung."
                   </p>
                 </div>
               </div>
@@ -257,9 +269,9 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
                     <ArrowRight className="w-12 h-12 opacity-20" />
                   </motion.div>
 
-                  <h4 className="font-black text-3xl mb-4 uppercase leading-none tracking-tighter">Bawa Genesis Ke Rumah</h4>
+                  <h4 className="font-black text-3xl mb-4 uppercase leading-none tracking-tighter">Claim WMG Anda!</h4>
                   <p className="text-sm font-bold mb-8 opacity-90 leading-relaxed">
-                    Ubah pengetahuan menjadi aksi nyata. Dapatkan panduan lengkap -Kembali ke Titik Nol- dan bantu kami mendanai restorasi lingkungan global.
+                    Ubah pengetahuan menjadi aksi nyata. Dapatkan Buku ini -Kembali ke Titik Nol- dan bantu kami mendanai restorasi lingkungan global.
                   </p>
                   <button
                     onClick={handleCreatePayment}
