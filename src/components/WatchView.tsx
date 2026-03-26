@@ -112,7 +112,7 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
       >
         <div className="mb-16">
           <h1 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter relative">
-            <span className="cinema-text-simple">Selamat Datang di pemutaran Spesial Film</span> <br />
+            <span className="cinema-text-simple">Selamat Datang di pemutaran Spesial Tayangan</span> <br />
             <span className="text-cosmic-yellow italic drop-shadow-[0_0_15px_rgba(255,215,0,0.4)]">Waste Management Genesis</span>
           </h1>
           <p className="text-sm md:text-lg text-white/40 uppercase tracking-[0.4em] font-bold">-Kembali ke Titik Nol-</p>
@@ -283,7 +283,7 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
         </AnimatePresence>
 
         <button
-          onClick={() => window.open('/affiliate', '_blank')}
+          onClick={onAffiliate}
           className="mt-24 text-xs font-black uppercase tracking-[0.3em] text-white/20 hover:text-cosmic-yellow transition-colors pb-12"
         >
           Peluang Afiliasi

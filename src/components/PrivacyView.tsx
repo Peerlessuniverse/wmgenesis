@@ -24,16 +24,16 @@ export const PrivacyView: React.FC<PrivacyViewProps> = ({ onBack }) => {
                 <ShieldCheck className="text-cosmic-yellow w-8 h-8" /> 100% Privasi Anda Terjamin
               </h3>
               <p className="mb-6 font-light">
-                Kami sangat menghargai privasi Anda dan berkomitmen untuk melindunginya dengan sungguh-sungguh. Segala informasi pribadi yang Anda sampaikan kepada kami hanya akan digunakan untuk memproses permintaan Anda guna menonton dokumenter Genesis atau menerima hadiah gratis ("Free Gift").
+                Kami sangat menghargai privasi Anda dan berkomitmen untuk melindunginya dengan sungguh-sungguh. Segala informasi pribadi yang Anda sampaikan kepada kami hanya akan digunakan untuk memproses permintaan Anda guna mengakses semua konten kami atau menerima hadiah gratis ("Free Gift") yang kami tawarkan.
               </p>
               <p className="font-light">
-                Kami tidak akan menjual, menyewakan, atau mendistribusikan informasi pribadi Anda kepada pihak mana pun tanpa persetujuan eksplisit Anda. Kepercayaan Anda adalah prioritas nomor satu kami.
+                Kami tidak akan pernah menjual, menyewakan, atau mendistribusikan informasi pribadi Anda kepada pihak mana pun tanpa persetujuan eksplisit Anda. Kepercayaan Anda adalah prioritas nomor satu kami.
               </p>
             </div>
             <section className="px-6 space-y-6">
               <h3 className="text-2xl font-black text-white uppercase tracking-tighter">Data yang Kami Kumpulkan</h3>
               <p className="font-light opacity-80">
-                Kami mengumpulkan alamat email Anda saat Anda mendaftar untuk menonton dokumenter secara gratis. Data ini membantu kami memberikan akses yang dipersonalisasi dan update sesekali tentang proyek baru kami. Anda memiliki kebebasan penuh untuk berhenti berlangganan kapan pun melalui tautan yang tersedia di setiap email.
+                Kami mengumpulkan alamat email Anda saat Anda mendaftar untuk menonton konten tayangan dokumenter kami secara gratis. Data ini membantu kami memberikan akses yang dipersonalisasi dan update sesekali tentang proyek baru kami. Anda memiliki kebebasan penuh untuk berhenti berlangganan kapan pun melalui tautan yang tersedia di setiap email.
               </p>
             </section>
             <section className="px-6 space-y-6">

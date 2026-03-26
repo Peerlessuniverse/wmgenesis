@@ -68,8 +68,11 @@ export const AffiliateDashboard: React.FC<AffiliateDashboardProps> = ({ onBack, 
           </div>
           
           <div className="flex gap-4 w-full md:w-auto">
-            <button className="flex-1 md:flex-none px-6 py-4 bg-forest-dark text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-forest-green transition-all flex items-center justify-center gap-2">
-              <Download className="w-4 h-4" /> Marketing Kit
+            <button 
+              onClick={() => window.open('https://web.mayar.id/sign-in', '_blank')}
+              className="flex-1 md:flex-none px-6 py-4 bg-forest-dark text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-forest-green transition-all flex items-center justify-center gap-2"
+            >
+              <ExternalLink className="w-4 h-4" /> Mayar Portal
             </button>
             <button className="flex-1 md:flex-none px-6 py-4 bg-cosmic-yellow text-forest-dark rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-white transition-all flex items-center justify-center gap-2 shadow-lg shadow-cosmic-yellow/20">
               <Wallet className="w-4 h-4" /> Tarik Saldo
@@ -108,8 +111,8 @@ export const AffiliateDashboard: React.FC<AffiliateDashboardProps> = ({ onBack, 
                 </div>
               </div>
               <div className="flex items-center gap-4 px-6 py-4 bg-white/5 rounded-2xl border border-white/5">
-                <AlertCircle className="w-5 h-5 text-cosmic-yellow shrink-0" />
-                <p className="text-xs font-bold text-white/40">Status: <span className="text-forest-green">Aktif & Terverifikasi</span> oleh Mayar Payment Network.</p>
+                <ShieldCheck className="w-5 h-5 text-forest-green shrink-0" />
+                <p className="text-xs font-bold text-white/40">Sistem Pembayaran: <span className="text-cosmic-yellow underline decoration-white/20">Mayar Payment Network</span> (Verified)</p>
               </div>
             </div>
           </div>

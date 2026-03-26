@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Recycle, Leaf, Globe, Play, Mail, ArrowRight, CheckCircle2, Zap, ShieldCheck } from 'lucide-react';
 import mafiaSampah from '../assets/mafia_sampah.png';
+import heroBg from '../assets/hero-bg.jpg';
 
 interface LandingViewProps {
   email: string;
@@ -32,7 +33,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
       <header className="relative min-h-screen flex items-center justify-center overflow-hidden py-20">
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=2560"
+            src={heroBg}
             alt="Hutan Rimba"
             className="w-full h-full object-cover opacity-60 scale-105 animate-pulse-slow"
             referrerPolicy="no-referrer"
@@ -47,14 +48,14 @@ export const LandingView: React.FC<LandingViewProps> = ({
             transition={{ duration: 0.8 }}
           >
             <span className="inline-block px-4 py-1 rounded-full bg-cosmic-yellow/20 text-cosmic-yellow text-sm font-semibold tracking-widest uppercase mb-6 border border-cosmic-yellow/30">
-              Pemutaran Spesial Film Dokumenter
+              Pemutaran Spesial Tayangan Dokumenter
             </span>
             <h1 className="text-5xl md:text-8xl font-black text-white mb-6 tracking-tighter leading-none">
               WASTE MANAGEMENT <br />
               <span className="text-cosmic-yellow">GENESIS</span>
             </h1>
             <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-10 font-light leading-relaxed">
-              Dari para visioner restorasi lingkungan, hadir sebuah film terobosan yang mengungkap bagaimana kita bisa mengubah beban terbesar kita menjadi warisan terbesar kita.
+              Dari Studi Garbology, menginsirasi sebuah Tayangan visual terobosan yang mengungkap bagaimana kita bisa mengubah beban terbesar kita menjadi warisan terbesar kita.
             </p>
 
             <div className="flex flex-col md:flex-row items-center justify-center gap-4 max-w-2xl mx-auto mb-12">
@@ -168,7 +169,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="text-4xl md:text-6xl font-black mb-6">Apa yang terjadi selanjutnya mengubah hidup mereka <span className="text-cosmic-yellow">selamanya.</span></h2>
-            <p className="text-xl text-white/70">Dan itu mungkin juga akan mengubah hidup Anda. Film ini WAJIB DITONTON bagi siapa saja yang ingin mengembalikan kesehatan planet ke tangan mereka sendiri.</p>
+            <p className="text-xl text-white/70">Dan itu mungkin juga akan mengubah hidup Anda. Tayangan ini WAJIB DITONTON bagi siapa saja yang ingin mengembalikan kesehatan planet ke tangan mereka sendiri.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -210,7 +211,7 @@ export const LandingView: React.FC<LandingViewProps> = ({
       <section className="py-24 bg-cosmic-yellow text-forest-dark">
         <div className="container mx-auto px-6 text-center">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-5xl md:text-7xl font-black mb-8 leading-none">TONTON DOKUMENTER TEROBOSAN INI SECARA GRATIS SEKARANG</h2>
+            <h2 className="text-5xl md:text-7xl font-black mb-8 leading-none uppercase">Tonton tayangan ini sebelum ada pihak yang ingin menghapus</h2>
             <p className="text-2xl mb-12 font-medium opacity-90">Hanya untuk beberapa hari, Anda dapat bergabung dalam pemutaran spesial Waste Management Genesis.</p>
 
             <div className="flex flex-col md:flex-row items-center justify-center gap-6">
@@ -237,18 +238,19 @@ export const LandingView: React.FC<LandingViewProps> = ({
               <Recycle className="text-cosmic-yellow w-8 h-8" />
               SAMPAHKU: WASTE MANAGEMENT GENESIS
             </div>
-            <nav className="flex flex-wrap justify-center gap-8 text-sm font-bold uppercase tracking-widest">
+            <nav className="flex flex-wrap justify-center gap-8 text-sm font-bold uppercase tracking-widest items-center">
               <button onClick={() => onViewChange('about')} className="hover:text-cosmic-yellow transition-colors">Tentang Kami</button>
               <button onClick={() => onViewChange('mission')} className="hover:text-cosmic-yellow transition-colors">Misi Kami</button>
+              <button onClick={() => onViewChange('affiliate')} className="hover:text-cosmic-yellow transition-colors px-3 py-1 bg-white/5 rounded-lg border border-white/10 text-cosmic-yellow/80">Afiliasi</button>
               <button onClick={() => onViewChange('terms')} className="hover:text-cosmic-yellow transition-colors">Syarat</button>
               <button onClick={() => onViewChange('privacy')} className="hover:text-cosmic-yellow transition-colors">Privasi</button>
             </nav>
           </div>
 
           <div className="max-w-4xl mx-auto text-center text-xs leading-relaxed opacity-40">
-            <p className="mb-4">© 2026 - Waste Management Genesis Network™ - Hak Cipta Dilindungi Undang-Undang</p>
+            <p className="mb-4">© 2026 - Waste Management Genesis™ - Hak Cipta Dilindungi Undang-Undang</p>
             <p>
-              Misi kami adalah pengelolaan limbah yang sehat, etis, dan berkelanjutan untuk semua. Informasi dan sumber daya yang dibagikan oleh Genesis Network hanya untuk tujuan informasi dan tidak dimaksudkan untuk menggantikan konsultasi lingkungan profesional. Ulasan dan testimoni dari pendekatan tertentu mewakili pengalaman individu dan kami tidak menjamin hasil spesifik apa pun untuk situasi spesifik Anda.
+              Misi kami adalah Pengelolaan dan Pengolahan limbah yang harus Seimbang, Sinergis, dan Selaras berkelanjutan untuk semua. Informasi dan sumber daya yang dibagikan oleh Waste Management Genesis hanya untuk tujuan informasi dan tidak dimaksudkan untuk menggantikan konsultasi lingkungan profesional. Ulasan dan testimoni dari pendekatan tertentu mewakili pengalaman individu dan kami tidak menjamin hasil spesifik apa pun untuk situasi spesifik Anda.
             </p>
           </div>
         </div>

@@ -19,7 +19,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onBack }) => {
           </h1>
           <div className="prose prose-invert prose-lg max-w-none text-white/80 leading-relaxed">
             <p className="mb-6">
-              Waste Management Genesis Network™ adalah inisiatif global yang didedikasikan untuk mendefinisikan ulang cara manusia melihat limbah. Kami percaya bahwa limbah bukanlah masalah yang harus disembunyikan, melainkan sumber daya yang harus dikelola dengan cerdas.
+              Waste Management Genesis™ adalah sebuah Produk karya tulis semi ilmiah hasil pemikiran dari sampahku.com yang didedikasikan untuk menjawab permasalahan sampah di Nusantara kuhsusnya Jawa Barat dengan cara mendefinisikan ulang cara manusia melihat limbah. Kami percaya bahwa limbah bukanlah masalah yang harus disembunyikan, melainkan sumber daya yang harus dikelola dengan cerdas.
             </p>
             <p className="mb-6">
               Melalui dokumenter, edukasi, dan proyek lapangan, kami menginspirasi ribuan orang untuk kembali ke "Titik Nol" — sebuah kondisi di mana setiap tindakan kita harmonis dengan siklus biologis bumi.

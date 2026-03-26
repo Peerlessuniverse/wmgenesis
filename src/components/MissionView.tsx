@@ -20,22 +20,22 @@ export const MissionView: React.FC<MissionViewProps> = ({ onBack }) => {
           <div className="grid gap-12">
             <div className="p-10 bg-white/5 border border-white/10 rounded-3xl">
               <h3 className="text-2xl font-black mb-4 flex items-center gap-2">
-                <Globe className="text-cosmic-yellow" /> Restorasi Ekosistem
+                <Globe className="text-cosmic-yellow" /> Restorasi Kesadaran
               </h3>
               <p className="text-lg opacity-80 leading-relaxed font-light">
-                Misi utama kami adalah mengubah 1 juta hektar lahan kritis global menjadi ekosistem yang subur kembali melalui teknik pengelolaan limbah biologis yang kami kembangkan. Kami percaya tanah adalah fondasi segala kehidupan.
+                Misi utama kami adalah mengubah Cara Pandang masyarakat terhadap sampah menjadi bernilai ekonomi dan ekosistem yang subur kembali melalui teknik pengelolaan limbah biologis versi yang kami kembangkan. Kami percaya tanah adalah kunci kesuburan dari segala kehidupan.
               </p>
             </div>
             <div className="p-10 bg-white/5 border border-white/10 rounded-3xl">
               <h3 className="text-2xl font-black mb-4">Pemberdayaan Lokal</h3>
               <p className="text-lg opacity-80 leading-relaxed font-light">
-                Memberikan akses pengetahuan tanpa batas kepada komunitas lokal di seluruh dunia tentang cara membangun sistem ekonomi sirkular yang mandiri. Mengurangi ketergantungan pada solusi industri besar yang seringkali merusak.
+                Memberikan akses pengetahuan tanpa batas kepada komunitas lokal di seluruh Nusantara tentang cara membangun sistem ekonomi sirkular yang mandiri. Mengurangi ketergantungan pada solusi industri besar yang seringkali merusak.
               </p>
             </div>
             <div className="p-10 bg-white/5 border border-white/10 rounded-3xl">
-              <h3 className="text-2xl font-black mb-4">Pendidikan Berkelanjutan</h3>
+              <h3 className="text-2xl font-black mb-4">Edukasi Berkelanjutan</h3>
               <p className="text-lg opacity-80 leading-relaxed font-light">
-                Edukasi adalah kunci. Melalui "Genesis Dokumenter," kami menyebarkan kesadaran global bahwa solusi untuk krisis sampah ada di depan mata kita — yaitu Alam itu sendiri.
+                Edukasi adalah kunci. Melalui "Micro Ebook dan Tayangan berupa Dokumenter," kami menyebarkan kesadaran universal bahwa solusi untuk krisis sampah ada di depan mata kita — yaitu Alam itu sendiri.
               </p>
             </div>
           </div>
