@@ -168,7 +168,7 @@ export const TrailerModal: React.FC<TrailerModalProps> = ({ show, onClose }) => 
           </button>
           
           <iframe
-            src="https://www.youtube.com/embed/_HgpiiLSoJo?autoplay=1"
+            src="https://www.youtube.com/embed/se_B5MiaNq4?si=xq26619TybbKOIQM&autoplay=1"
             title="Waste Management Genesis Trailer"
             className="w-full h-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
