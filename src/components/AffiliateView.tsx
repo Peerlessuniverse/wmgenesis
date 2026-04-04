@@ -32,12 +32,29 @@ export const AffiliateView: React.FC<AffiliateViewProps> = ({ onBack }) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Briefly simulate to show loading then redirect
-    setTimeout(() => {
-      window.open(MAYAR_LINK, '_blank');
-      setState('dashboard'); // Still show local dashboard as a "Success" state
+    try {
+      const response = await import('axios').then(async axios => {
+        return axios.default.post('/api/affiliate/register', {
+          name: affiliateData.name,
+          email: affiliateData.email,
+          payout_method: 'Mayar Wallet'
+        });
+      });
+
+      if (response.data.success) {
+        setAffiliateData(response.data.data);
+        // Briefly simulate to show loading then redirect
+        setTimeout(() => {
+          window.open(MAYAR_LINK, '_blank');
+          setState('dashboard');
+          setIsSubmitting(false);
+        }, 800);
+      }
+    } catch (err) {
+      console.error('Registration failed:', err);
       setIsSubmitting(false);
-    }, 1200);
+      alert('Terjadi kesalahan saat pendaftaran.');
+    }
   };
 
   const renderRegister = () => (

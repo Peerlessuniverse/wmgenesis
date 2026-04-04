@@ -31,22 +31,54 @@ interface AffiliateDashboardProps {
 
 export const AffiliateDashboard: React.FC<AffiliateDashboardProps> = ({ onBack, affiliateData }) => {
   const [copied, setCopied] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [backendStats, setBackendStats] = useState({
+    totalClicks: '0',
+    conversions: '0',
+    totalCommission: '0',
+    balance: '0',
+    recentSales: []
+  });
+
+  React.useEffect(() => {
+    import('axios').then(async axios => {
+      try {
+        const res = await axios.default.get(`/api/affiliate/stats/${affiliateData.affiliateData?.affiliate_id || affiliateData.affiliateId}`);
+        if (res.data.success) {
+          setBackendStats({
+            totalClicks: res.data.stats.totalClicks.toString(),
+            conversions: res.data.stats.conversions.toString(),
+            totalCommission: new Intl.NumberFormat('id-ID').format(res.data.stats.totalCommission),
+            balance: new Intl.NumberFormat('id-ID').format(res.data.stats.balance),
+            recentSales: res.data.stats.recentSales.map((s: any) => ({
+              id: `#${s.order_id.substring(0, 4)}`,
+              date: new Date(s.created_at).toLocaleDateString('id-ID'),
+              amount: new Intl.NumberFormat('id-ID').format(s.amount),
+              commission: new Intl.NumberFormat('id-ID').format(s.commission),
+              status: s.status
+            }))
+          });
+        }
+      } catch (err) {
+        console.error('Failed to fetch stats:', err);
+      } finally {
+        setLoading(false);
+      }
+    });
+  }, [affiliateData]);
 
   const stats = [
-    { label: 'Total Klik', value: '1,284', icon: <TrendingUp className="w-5 h-5" />, color: 'bg-blue-500' },
-    { label: 'Konversi', value: '42', icon: <BarChart3 className="w-5 h-5" />, color: 'bg-forest-green' },
-    { label: 'Komisi (IDR)', value: '6,300,000', icon: <DollarSign className="w-5 h-5" />, color: 'bg-cosmic-yellow' },
-    { label: 'Saldo (IDR)', value: '1,250,000', icon: <Wallet className="w-5 h-5" />, color: 'bg-purple-500' },
+    { label: 'Total Klik', value: backendStats.totalClicks, icon: <TrendingUp className="w-5 h-5" />, color: 'bg-blue-500' },
+    { label: 'Konversi', value: backendStats.conversions, icon: <BarChart3 className="w-5 h-5" />, color: 'bg-forest-green' },
+    { label: 'Komisi (IDR)', value: backendStats.totalCommission, icon: <DollarSign className="w-5 h-5" />, color: 'bg-cosmic-yellow' },
+    { label: 'Saldo (IDR)', value: backendStats.balance, icon: <Wallet className="w-5 h-5" />, color: 'bg-purple-500' },
   ];
 
-  const recentSales = [
-    { id: '#8812', date: 'Hari ini, 10:24', amount: 'Rp 150.000', commission: 'Rp 75.000', status: 'Selesai' },
-    { id: '#8810', date: 'Hari ini, 09:15', amount: 'Rp 150.000', commission: 'Rp 75.000', status: 'Selesai' },
-    { id: '#8808', date: 'Kemarin, 21:30', amount: 'Rp 150.000', commission: 'Rp 75.000', status: 'Selesai' },
-  ];
+  const recentSales = backendStats.recentSales;
 
   const copyLink = () => {
-    const link = `${window.location.origin}/?ref=${affiliateData.affiliateId}`;
+    const affiliateId = affiliateData.affiliateData?.affiliate_id || affiliateData.affiliateId;
+    const link = `${window.location.origin}/?ref=${affiliateId}`;
     navigator.clipboard.writeText(link);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);

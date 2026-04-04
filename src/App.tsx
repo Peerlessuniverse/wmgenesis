@@ -25,6 +25,7 @@ export default function App() {
   const [showTrailer, setShowTrailer] = useState(false);
   const [hasExited, setHasExited] = useState(false);
 
+
   useEffect(() => {
     // Check cookie consent
     const consent = localStorage.getItem('cookie-consent');
@@ -41,6 +42,24 @@ export default function App() {
     };
 
     document.addEventListener('mousemove', handleMouseLeave);
+
+    // Capture affiliate reference from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const ref = urlParams.get('ref');
+    if (ref) {
+      localStorage.setItem('wmg_affiliate_ref', ref);
+      
+      // Notify backend of the click
+      import('axios').then(axios => {
+        axios.default.post('/api/affiliate/track-click', { affiliateId: ref })
+          .catch(err => console.error('Failed to log click:', err));
+      });
+
+      // Clean up URL without refresh
+      const newUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, newUrl);
+    }
+
     return () => document.removeEventListener('mousemove', handleMouseLeave);
   }, [hasExited, isSubmitted, view]);
 

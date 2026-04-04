@@ -13,6 +13,7 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
   const [showDelayedContent, setShowDelayedContent] = useState(false);
   const [isPaying, setIsPaying] = useState(false);
   const [paymentError, setPaymentError] = useState<string | null>(null);
+  const [purchaseSuccess, setPurchaseSuccess] = useState(false);
   const [timeLeft, setTimeLeft] = useState({
     days: 3,
     hours: 23,
@@ -21,6 +22,16 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
   });
 
   useEffect(() => {
+    // Check if redirected from successful payment
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('status') === 'success') {
+      setPurchaseSuccess(true);
+      setShowDelayedContent(true);
+      // Clean up URL
+      const newUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, newUrl);
+    }
+
     // Check if user already saw the content before
     const hasVisited = localStorage.getItem('wmg_watch_visited') === 'true';
     if (hasVisited) {
@@ -72,32 +83,20 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
     setIsPaying(true);
     setPaymentError(null);
 
-    const MAYAR_API_KEY = process.env.MAYAR_API_KEY;
+    const affiliateId = localStorage.getItem('wmg_affiliate_ref');
 
     try {
-      // Documentation: https://api.mayar.id/docs/v1#tag/Product/paths/~1v1~1product/post
-      const response = await axios.post('https://api.mayar.id/v1/product', {
-        name: 'Waste Management Genesis - Digital Edition',
-        description: 'Ebook digital -Kembali ke Titik Nol- + Bonus Eksklusif',
-        amount: 150000, // Harga dalam IDR (misal 150rb)
-        type: 'digital',
-        redirect_url: window.location.href, // Kembali ke sini setelah bayar
-      }, {
-        headers: {
-          'Authorization': `Bearer ${MAYAR_API_KEY}`,
-          'Content-Type': 'application/json'
-        }
-      });
+      const response = await axios.post('/api/payment/create', { affiliateId });
 
-      if (response.data && response.data.data && response.data.data.link) {
-        // Redirect ke payment link Mayar
-        window.location.href = response.data.data.link;
+      if (response.data.success && response.data.url) {
+        // Redirect to Mayar payment link
+        window.location.href = response.data.url;
       } else {
         throw new Error('Gagal mendapatkan link pembayaran');
       }
     } catch (error: any) {
-      console.error('Mayar Payment Error:', error);
-      setPaymentError(error.response?.data?.message || 'Terjadi kesalahan saat menyiapkan pembayaran. Silakan coba lagi.');
+      console.error('Payment Error:', error);
+      setPaymentError(error.response?.data?.message || 'Terjadi kesalahan saat menyiapkan pembayaran.');
     } finally {
       setIsPaying(false);
     }
@@ -121,6 +120,22 @@ export const WatchView: React.FC<WatchViewProps> = ({ onFreeGift, onAffiliate })
         className="max-w-6xl w-full text-center z-30"
       >
         <div className="mb-16">
+          <AnimatePresence>
+            {purchaseSuccess && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: -20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                className="mb-8 p-6 bg-forest-green text-white rounded-[2rem] border border-white/20 shadow-2xl flex flex-col items-center gap-2"
+              >
+                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center text-cosmic-yellow underline-none">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <h2 className="text-2xl font-black tracking-tight">PEMBAYARAN BERHASIL!</h2>
+                <p className="text-white/80 font-medium italic">Akses Anda ke Genesis Report telah Terbuka.</p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           <h1 className="text-3xl md:text-5xl font-black mb-4 tracking-tighter relative">
             <span className="cinema-text-simple">Selamat Datang di pemutaran Spesial Tayangan</span> <br />
             <span className="text-cosmic-yellow italic drop-shadow-[0_0_15px_rgba(255,215,0,0.4)]">Waste Management Genesis</span>
