@@ -674,76 +674,27 @@
       margin: 0 auto 20px;
     }
 
-    /* ── COUNTDOWN ── */
-    .countdown-block {
-      width: 100%;
+    /* ── HARGA ── */
+    .price-block {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin: 18px 0 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 16px;
+      font-family: 'DM Sans', sans-serif;
     }
 
-    .countdown-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--forest-green);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .countdown-timer {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .countdown-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      background: #ffffff;
-      border: 1px solid var(--card-border);
-      border-radius: 6px;
-      padding: 8px 12px;
-      min-width: 54px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-    }
-
-    .countdown-num {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(20px, 4.5vw, 26px);
-      font-weight: 700;
-      color: var(--forest-green);
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-
-    .countdown-sep {
-      font-family: 'Playfair Display', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: #cbd5e1;
-      align-self: flex-start;
-      margin-top: 6px;
-    }
-
-    .countdown-unit-label {
-      font-family: 'DM Mono', monospace;
-      font-size: 8px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+    .price-block s {
+      font-size: 15px;
       color: var(--ink-subtle);
-      font-weight: 500;
+      opacity: 0.8;
+    }
+
+    .price-block strong {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--forest-green);
     }
 
     /* ── FORM ── */
@@ -1278,9 +1229,6 @@
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowfullscreen>
         </iframe>
-        <div class="video-gate-bar" id="video-gate-bar">
-          <span class="gate-text">🎬 &nbsp;Penayangan Gratis — tersedia hingga 30 September 2026</span>
-        </div>
       </div>
       <p class="video-caption">Sebuah perjalanan untuk mempertanyakan kembali apa yang selama ini kita anggap sebagai
         sampah.</p>
@@ -1411,49 +1359,24 @@
           <h2 class="conversion-title">APA YANG KAMI TEMUKAN?<br>MUNGKIN ANDA AKAN MENEMUKANNYA DI SINI.</h2>
           <div class="conversion-badges">
             <span class="conv-badge dark">Waste Management Genesis — Kembali ke Titik 0 (Nol)</span>
-            <span class="conv-badge green">EBOOK DIGITAL GRATIS</span>
+            <span class="conv-badge green">EBOOK DIGITAL</span>
           </div>
         </div>
 
         <p class="conversion-copy">
-          Kami memberikan akses digital buku ini bebas hingga 30 September 2026. Bukan karena karya ini sudah umum dan
-          tidak
-          menarik, justru karena kami menemukan sesuatu dari gagasan yang terlihat tidak menarik ini untuk kembali
-          dibaca, diuji,
-          diperdebatkan,
-          dan—jika memang
-          bermanfaat—silahkan digunakan secara luas. bagi kami, kami akan terus berkarya.
+          Kami menemukan sesuatu dari gagasan yang terlihat tidak menarik ini — untuk kembali dibaca, diuji,
+          diperdebatkan, dan—jika memang bermanfaat—digunakan secara luas. Bagi kami, kami akan terus berkarya.
         </p>
 
-        <!-- COUNTDOWN TIMER -->
-        <div class="countdown-block" id="countdown-block">
-          <div class="countdown-label">⏳ &nbsp;AKSES GRATIS BERAKHIR DALAM</div>
-          <div class="countdown-timer" id="countdown-timer">
-            <div class="countdown-unit">
-              <span class="countdown-num" id="cd-days">--</span>
-              <span class="countdown-unit-label">Hari</span>
-            </div>
-            <span class="countdown-sep">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-num" id="cd-hours">--</span>
-              <span class="countdown-unit-label">Jam</span>
-            </div>
-            <span class="countdown-sep">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-num" id="cd-mins">--</span>
-              <span class="countdown-unit-label">Menit</span>
-            </div>
-            <span class="countdown-sep">:</span>
-            <div class="countdown-unit">
-              <span class="countdown-num" id="cd-secs">--</span>
-              <span class="countdown-unit-label">Detik</span>
-            </div>
-          </div>
+        <!-- HARGA -->
+        <div class="price-block">
+          <s>Rp 149.500</s>
+          <s>Rp 129.000</s>
+          <strong>Rp 66.900</strong>
         </div>
 
         <!-- TOMBOL CTA LANGSUNG (LINK MASKING) -->
-        <a href="/akses-ebook.html" class="btn-download-cta" id="btn-submit-download" target="_blank"
-          rel="noopener noreferrer">
+        <a href="https://sampahku.myr.id/pl/waste-management-genesis-80497" class="btn-download-cta" id="btn-submit-download">
           <span class="btn-cta-inner">
             <span class="btn-cta-icon-wrapper">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -1465,13 +1388,13 @@
             </span>
             <span class="btn-cta-text-content">
               <span class="btn-cta-title">📥 DAPATKAN EBOOK SEKARANG</span>
-              <span class="btn-cta-subtitle">EDISI SPESIAL • AKSES LANGSUNG</span>
+              <span class="btn-cta-subtitle">EDISI DIGITAL • AKSES SETELAH PEMBAYARAN</span>
             </span>
             <span class="btn-cta-arrow">➔</span>
           </span>
         </a>
 
-        <p class="privacy-note">🔒 &nbsp;Akses instan.</p>
+        <p class="privacy-note">🔒 &nbsp;Pembayaran aman via Mayar.</p>
       </div>
     </section>
 
@@ -1545,7 +1468,7 @@
         <p class="final-cta-sub">Tetapi mungkin ada baiknya Anda mengetahui apa yang sedang kami pertanyakan.</p>
 
         <div class="final-cta-bookname">Waste Management Genesis</div>
-        <div class="final-cta-booksub">Kembali ke Titik 0 (Nol) — Ebook Digital Gratis Hingga 30 September 2026</div>
+        <div class="final-cta-booksub">Kembali ke Titik 0 (Nol) — Ebook Digital — Rp 66.900</div>
 
         <button type="button" class="btn-scroll-cta" onclick="scrollToForm()">
           <span>🟧 SAYA MAU MEMBACA</span>
@@ -1598,51 +1521,6 @@
       }
     }
 
-    /* ── COUNTDOWN TO 30 SEPTEMBER 2026 23:59:59 WIB ── */
-    (function () {
-      const deadline = new Date('2026-09-30T23:59:59+07:00').getTime();
-      let isExpiredHandled = false;
-
-      function pad(n) { return String(n).padStart(2, '0'); }
-
-      function handleExpired() {
-        if (isExpiredHandled) return;
-        isExpiredHandled = true;
-
-        document.getElementById('cd-days').textContent = '00';
-        document.getElementById('cd-hours').textContent = '00';
-        document.getElementById('cd-mins').textContent = '00';
-        document.getElementById('cd-secs').textContent = '00';
-
-        const cdLabel = document.querySelector('.countdown-label');
-        if (cdLabel) {
-          cdLabel.textContent = 'Masa Akses Gratis Berakhir';
-        }
-      }
-
-      function updateCountdown() {
-        const now = new Date().getTime();
-        const diff = deadline - now;
-
-        if (diff <= 0) {
-          handleExpired();
-          return;
-        }
-
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-        const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-        const secs = Math.floor((diff % (1000 * 60)) / 1000);
-
-        document.getElementById('cd-days').textContent = pad(days);
-        document.getElementById('cd-hours').textContent = pad(hours);
-        document.getElementById('cd-mins').textContent = pad(mins);
-        document.getElementById('cd-secs').textContent = pad(secs);
-      }
-
-      updateCountdown();
-      setInterval(updateCountdown, 1000);
-    })();
 
   </script>
 
