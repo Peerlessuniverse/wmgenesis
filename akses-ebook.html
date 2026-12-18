@@ -243,20 +243,13 @@
       const extLink = document.getElementById('external-link');
       const loader = document.getElementById('loader');
 
-      // Forward existing URL parameters or stored affiliate referral
+      // Teruskan parameter URL yang ada
       const urlParams = new URLSearchParams(window.location.search);
-      const storedRef = localStorage.getItem('wmg_ref');
-      if (storedRef && !urlParams.has('ref') && !urlParams.has('affiliate')) {
-        urlParams.set('ref', storedRef);
-      }
 
       const queryString = urlParams.toString();
       const finalUrl = queryString
         ? `${baseTarget}${baseTarget.includes('?') ? '&' : '?'}${queryString}`
         : baseTarget;
-
-      // Track click in backend
-      fetch('/api/stats/downloads/click', { method: 'POST' }).catch(() => { });
 
       if (frame) {
         frame.src = finalUrl;

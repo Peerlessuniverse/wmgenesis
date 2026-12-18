@@ -29,16 +29,14 @@ export default defineConfig(({mode}) => {
     },
     build: {
       rollupOptions: {
+        // admin.html, WMGpartners.html, checkout.html, order.html sengaja tidak ikut build
+        // (situs tayang = LP statis tanpa backend); file sumbernya tetap ada di repo.
         input: {
           main: path.resolve(__dirname, 'index.html'),
-          partners: path.resolve(__dirname, 'WMGpartners.html'),
           privasi: path.resolve(__dirname, 'kebijakan-privasi.html'),
           syarat: path.resolve(__dirname, 'syarat-ketentuan.html'),
           pembelian: path.resolve(__dirname, 'pembelian-sukses.html'),
           lpwmg: path.resolve(__dirname, 'lpwmg.html'),
-          checkout: path.resolve(__dirname, 'checkout.html'),
-          order: path.resolve(__dirname, 'order.html'),
-          admin: path.resolve(__dirname, 'admin.html'),
           kasihterima: path.resolve(__dirname, 'kasihterima-semesta.html'),
           akses: path.resolve(__dirname, 'akses-ebook.html'),
         },

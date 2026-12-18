@@ -1035,9 +1035,6 @@
 
         <!-- Community Links -->
         <div class="community-links" style="margin-top: 28px;">
-          <a href="https://web.mayar.id/sign-in/referral/IbYvxIq" class="btn-secondary btn-secondary-green">
-            <span>🤝</span> Bergabung Partner Program (Affiliate)
-          </a>
           <a href="https://sampahku.myr.id" class="btn-secondary btn-secondary-green" target="_blank"
             rel="noopener noreferrer">
             <span>💼</span> Panduan Lainnya di Sampahku
@@ -1058,7 +1055,6 @@
         001206565 · PT. Nas Media Indonesia (IKAPI)</p>
       <p style="margin-top:10px;">
         <a href="/">Beranda</a> ·
-        <a href="https://web.mayar.id/sign-in/referral/IbYvxIq">Partner Program</a> ·
         <a href="/syarat-ketentuan.html">Syarat & Ketentuan</a> ·
         <a href="/kebijakan-privasi.html">Kebijakan Privasi</a>
       </p>
@@ -1144,20 +1140,6 @@
         countEl.textContent = currentDownloadCount;
       }
 
-      // Fetch latest accumulated count from server API
-      try {
-        const res = await fetch('/api/stats/downloads');
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && typeof data.count === 'number') {
-            currentDownloadCount = Math.max(DEFAULT_START_COUNT, data.count);
-            localStorage.setItem('wmg_download_access_count', currentDownloadCount);
-            animateCounterNumber(countEl, currentDownloadCount);
-          }
-        }
-      } catch (err) {
-        console.log('Using local counter cache:', err);
-      }
     }
 
     function animateCounterNumber(elem, target) {
@@ -1187,20 +1169,6 @@
       }
       localStorage.setItem('wmg_download_access_count', currentDownloadCount);
 
-      // Send increment to backend API
-      try {
-        const res = await fetch('/api/stats/downloads/click', { method: 'POST' });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && typeof data.count === 'number') {
-            currentDownloadCount = Math.max(currentDownloadCount, data.count);
-            if (countEl) countEl.textContent = currentDownloadCount;
-            localStorage.setItem('wmg_download_access_count', currentDownloadCount);
-          }
-        }
-      } catch (err) {
-        console.log('Recorded click locally:', err);
-      }
     }
 
     // Auto trigger soft celebration and counter init on load

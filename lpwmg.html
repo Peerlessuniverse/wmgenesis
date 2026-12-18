@@ -1261,23 +1261,18 @@
       <!-- CTA box melekat di samping kanan pada desktop -->
       <div class="cta-box">
         <!-- Book Mockup -->
-        <a href="javascript:void(0)" onclick="handleWMGCheckout(event)" style="display:block;">
+        <a href="https://sampahku.myr.id/pl/waste-management-genesis-80497" style="display:block;">
           <img src="assets/images/mockup4.png" alt="Buku Waste Management Genesis — Kembali ke Titik 0"
             class="cta-book-mockup" loading="eager">
         </a>
         <div style="text-align: center;" class="price-row">
           <span class="price"><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 149.500</s><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 129.000</s>Rp 66.900,-</span>
         </div>
-        <a href="javascript:void(0)" onclick="handleWMGCheckout(event)" class="cta-btn">
+        <a href="https://sampahku.myr.id/pl/waste-management-genesis-80497" class="cta-btn">
           Beli Versi Digital Sekarang →
         </a>
         <div class="format-note">
           <span class="format-badge">📱 Digital</span>
-          <span class="format-text">Ingin versi cetak?</span>
-          <a href="https://sampahku.com/checkout.html" target="_blank" rel="noopener"
-            class="format-print-link">Pre-Order
-            Cetakan Sekarang
-            →</a>
         </div>
         <p class="cta-guarantee">🔒 Pembayaran aman via Mayar</p>
       </div>
@@ -1487,7 +1482,7 @@
   <section class="section bg-paper reveal">
     <div class="inner">
       <div class="eyebrow">Pilih Format Anda</div>
-      <h2 class="section-title">Digital atau cetak —<br><em>keduanya membawa perubahan.</em></h2>
+      <h2 class="section-title">Versi digital —<br><em>satu gagasan yang membawa perubahan.</em></h2>
       <div class="format-list" style="margin-top:24px">
 
         <div class="format-card is-digital">
@@ -1502,26 +1497,8 @@
             <li>Gambar & diagram beresolusi tinggi</li>
             <li>Tautan sumber aktif · Tanpa ongkir</li>
           </ul>
-          <a href="javascript:void(0)" onclick="handleWMGCheckout(event)" class="fmt-btn btn-digital">
-            Beli E-Book Sekarang → <br><small>[Dapatkan Edisi Khusus Afiliasi]</small>
-          </a>
-        </div>
-
-        <div class="format-card is-print">
-          <span class="fmt-icon">📖</span>
-          <div class="fmt-type">Versi Cetak · Hubungi Kami</div>
-          <div class="fmt-name">Buku Fisik</div>
-          <div class="fmt-price">Pre-Order</div>
-          <div class="fmt-price-note">Termasuk ongkos kirim seluruh Indonesia</div>
-          <ul class="fmt-list">
-            <li>Kertas berkualitas, jilid profesional</li>
-            <li>xii + 100 hlm · 14.5 × 20.5 cm</li>
-            <li>Cocok untuk koleksi & hadiah</li>
-            <li>per batch</li>
-          </ul>
-          <a href="/checkout.html" class="fmt-btn btn-print"
-            style="background:var(--gold); color:var(--ink); font-weight:700;">
-            Pesan Buku Fisik Sekarang (QRIS) →
+          <a href="https://sampahku.myr.id/pl/waste-management-genesis-80497" class="fmt-btn btn-digital">
+            Beli E-Book Sekarang →
           </a>
         </div>
 
@@ -1559,7 +1536,7 @@
         <s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 149.500</s><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 129.000</s>Rp 66.900
       </span>
       <p>
-        <a href="#" onclick="handleWMGCheckout(event)" class="final-btn">
+        <a href="https://sampahku.myr.id/pl/waste-management-genesis-80497" class="final-btn">
           Beli Sekarang →
         </a>
       </p>
@@ -1574,70 +1551,11 @@
     <div class="footer-links">
       <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
       <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
-      <a href="WMGpartners.html" class="affiliate-link">Partner Program</a>
     </div>
     <div class="footer-copy">© 2026 M. T. P. Dirgantara · All Rights Reserved</div>
   </footer>
 
   <script>
-    /* ── AUTOMATIC AFFILIATE REF TRACKER ── */
-    (function () {
-      const urlParams = new URLSearchParams(window.location.search);
-      const ref = urlParams.get('ref') || urlParams.get('affiliate') || urlParams.get('aff');
-      if (ref) {
-        localStorage.setItem('wmg_ref', ref);
-        fetch('/api/affiliate/track-click', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ affiliateId: ref })
-        }).catch(err => console.log('Tracking error:', err));
-      }
-    })();
-
-    /* ── DYNAMIC CHECKOUT HANDLER ── */
-    function buyDigitalBook(e) {
-      handleWMGCheckout(e || window.event);
-    }
-
-    async function handleWMGCheckout(e) {
-      if (e) e.preventDefault();
-      const affiliateId = localStorage.getItem('wmg_ref') || '';
-      const targetBtn = e ? e.currentTarget : null;
-
-      if (targetBtn) {
-        targetBtn.innerText = 'Memproses Pembayaran...';
-        targetBtn.style.opacity = '0.7';
-        targetBtn.style.pointerEvents = 'none';
-      }
-
-      const redirectToMayar = () => {
-        const baseUrl = 'https://sampahku.myr.id/pl/waste-management-genesis-80497';
-        const separator = baseUrl.includes('?') ? '&' : '?';
-        const targetUrl = baseUrl + (affiliateId ? separator + 'ref=' + encodeURIComponent(affiliateId) : '');
-        window.location.href = targetUrl;
-      };
-
-      try {
-        const res = await fetch('/api/payment/create', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ affiliateId })
-        });
-        const contentType = res.headers.get('content-type');
-        if (res.ok && contentType && contentType.includes('application/json')) {
-          const data = await res.json();
-          if (data.success && data.url) {
-            window.location.href = data.url;
-            return;
-          }
-        }
-        redirectToMayar();
-      } catch (err) {
-        console.warn('Backend payment API unavailable, redirecting directly to Mayar:', err);
-        redirectToMayar();
-      }
-    }
-
     const obs = new IntersectionObserver((entries) => {
       entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
     }, { threshold: 0.08 });

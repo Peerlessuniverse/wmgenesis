@@ -1571,9 +1571,6 @@
     <p style="margin-top:4px;">ISBN 978-634-296-127-8 · E-ISBN 978-634-296-308-1 · No. HAKI 001206565 · PT. Nas Media
       Indonesia</p>
     <p style="margin-top:10px;">
-      <a href="https://web.mayar.id/sign-in/referral/IbYvxIq"
-        style="color:var(--forest-green); font-weight:600; text-decoration:none;">Partner
-        Program (Affiliate)</a> ·
       <a href="syarat-ketentuan.html" style="color:var(--ink-subtle); text-decoration:none;">Syarat & Ketentuan</a> ·
       <a href="kebijakan-privasi.html" style="color:var(--ink-subtle); text-decoration:none;">Kebijakan Privasi</a>
     </p>
@@ -1600,20 +1597,6 @@
         }, 600);
       }
     }
-
-    /* ── AUTOMATIC AFFILIATE REF TRACKER ── */
-    (function () {
-      const urlParams = new URLSearchParams(window.location.search);
-      const ref = urlParams.get('ref') || urlParams.get('affiliate') || urlParams.get('aff');
-      if (ref) {
-        localStorage.setItem('wmg_ref', ref);
-        fetch('/api/affiliate/track-click', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ affiliateId: ref })
-        }).catch(err => console.log('Tracking error:', err));
-      }
-    })();
 
     /* ── COUNTDOWN TO 30 SEPTEMBER 2026 23:59:59 WIB ── */
     (function () {
