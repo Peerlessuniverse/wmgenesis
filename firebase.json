@@ -13,20 +13,8 @@
     "cleanUrls": true,
     "rewrites": [
       {
-        "source": "/kasihterima-semesta",
-        "destination": "/kasihterima-semesta.html"
-      },
-      {
-        "source": "/kasihterima",
-        "destination": "/kasihterima-semesta.html"
-      },
-      {
         "source": "/lpwmg",
         "destination": "/lpwmg.html"
-      },
-      {
-        "source": "/akses-ebook",
-        "destination": "/akses-ebook.html"
       }
     ],
     "headers": [
@@ -47,6 +35,33 @@
             "value": "no-cache, no-store, must-revalidate"
           }
         ]
+      }
+    ],
+    "redirects": [
+      {
+        "source": "/akses-ebook",
+        "destination": "https://sampahku.myr.id/pl/waste-management-genesis-80497",
+        "type": 302
+      },
+      {
+        "source": "/akses-ebook.html",
+        "destination": "https://sampahku.myr.id/pl/waste-management-genesis-80497",
+        "type": 302
+      },
+      {
+        "source": "/kasihterima-semesta",
+        "destination": "https://sampahku.myr.id/pl/waste-management-genesis-80497",
+        "type": 302
+      },
+      {
+        "source": "/kasihterima-semesta.html",
+        "destination": "https://sampahku.myr.id/pl/waste-management-genesis-80497",
+        "type": 302
+      },
+      {
+        "source": "/kasihterima",
+        "destination": "https://sampahku.myr.id/pl/waste-management-genesis-80497",
+        "type": 302
       }
     ]
   }
