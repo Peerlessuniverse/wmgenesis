@@ -1,0 +1,73 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "cleanUrls": true,
+    "rewrites": [
+      {
+        "source": "/checkout",
+        "destination": "/checkout.html"
+      },
+      {
+        "source": "/order",
+        "destination": "/order.html"
+      },
+      {
+        "source": "/admin",
+        "destination": "/admin.html"
+      },
+      {
+        "source": "/partners",
+        "destination": "/WMGpartners.html"
+      },
+      {
+        "source": "/wmgpartners",
+        "destination": "/WMGpartners.html"
+      },
+      {
+        "source": "/WMGpartners",
+        "destination": "/WMGpartners.html"
+      },
+      {
+        "source": "/kasihterima-semesta",
+        "destination": "/kasihterima-semesta.html"
+      },
+      {
+        "source": "/kasihterima",
+        "destination": "/kasihterima-semesta.html"
+      },
+      {
+        "source": "/lpwmg",
+        "destination": "/lpwmg.html"
+      },
+      {
+        "source": "/akses-ebook",
+        "destination": "/akses-ebook.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.html",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, no-store, must-revalidate"
+          }
+        ]
+      }
+    ]
+  }
+}

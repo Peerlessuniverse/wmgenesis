@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E0J5Z9C5ZF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-E0J5Z9C5ZF');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5KJ8FXWJ');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste Management Genesis — Kembali ke Titik 0</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0f0f0d;
+      --paper: #f9f7f2;
+      --cream: #f0ece1;
+      --moss: #3d5a3e;
+      --moss-light: #5a7a5b;
+      --earth: #8b6914;
+      --earth-light: #c4972a;
+      --rust: #9b3a1a;
+      --mist: #e8e4d9;
+      --grey: #7a7670;
+      --accent: #1a472a;
+      --gold: #c4972a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden;
+    }
+
+    html,
+    body {
+      width: 100vw !important;
+      min-width: 100% !important;
+    }
+
+    section,
+    .block {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .inner {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── EYEBROW ── */
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--earth);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--earth);
+      flex-shrink: 0;
+    }
+
+    .eyebrow.light {
+      color: var(--earth-light);
+    }
+
+    .eyebrow.light::before {
+      background: var(--earth-light);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--accent);
+      width: 100%;
+      padding: 56px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(196, 151, 42, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero .inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Hero grid wrapper — mobile default = single column */
+    .hero-inner-grid {
+      width: 100%;
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content {
+      margin-bottom: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 7px 14px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.3;
+        transform: scale(1.5);
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 24px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    /* Stats row */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.1);
+      margin-bottom: 0;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 16px 12px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: 'DM Mono', monospace;
+    }
+
+    /* CTA Box */
+    .cta-box {
+      background: var(--paper);
+      width: 100%;
+      padding: 28px 20px;
+    }
+
+    /* Book Mockup in CTA */
+    .cta-book-mockup {
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto 20px;
+      display: block;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.18));
+      border-radius: 2px;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .cta-book-mockup:hover {
+      transform: scale(1.03);
+      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.25));
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .price-note {
+      font-size: 12px;
+      color: var(--grey);
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 17px 24px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 2px;
+      transition: background 0.3s;
+      margin-bottom: 10px;
+    }
+
+    .cta-btn:hover {
+      background: var(--moss);
+    }
+
+    .format-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .format-badge {
+      background: rgba(26, 71, 42, 0.07);
+      border: 1px solid rgba(26, 71, 42, 0.15);
+      color: var(--moss);
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+
+    .format-text {
+      font-size: 12px;
+      color: var(--grey);
+    }
+
+    .format-print-link {
+      font-size: 12px;
+      color: var(--earth);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--gold);
+    }
+
+    .cta-guarantee {
+      font-size: 11px;
+      color: var(--grey);
+      text-align: center;
+    }
+
+    /* ── QUOTE ── */
+    .quote-block {
+      background: var(--ink);
+      width: 100%;
+      padding: 48px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-block::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 240px;
+      color: rgba(255, 255, 255, 0.03);
+      position: absolute;
+      top: -60px;
+      left: 10px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .quote-block .inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-style: italic;
+      color: #fff;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .quote-attr {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── SECTION ── */
+    .section {
+      width: 100%;
+      padding: 52px 0;
+    }
+
+    .section.bg-cream {
+      background: var(--cream);
+    }
+
+    .section.bg-ink {
+      background: var(--ink);
+    }
+
+    .section.bg-paper {
+      background: var(--paper);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--moss);
+    }
+
+    .section-title.light {
+      color: #fff;
+    }
+
+    .section-title.light em {
+      color: var(--earth-light);
+    }
+
+    .section-body {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    /* ── PROBLEM CARDS ── */
+    .problem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .problem-card {
+      background: var(--cream);
+      padding: 24px 20px;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card:hover {
+      background: var(--accent);
+    }
+
+    .problem-card:hover .prob-num,
+    .problem-card:hover .prob-title,
+    .problem-card:hover .prob-text {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .problem-card:hover .prob-num {
+      color: var(--gold);
+    }
+
+    .prob-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--mist);
+      line-height: 1;
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .prob-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+    }
+
+    .prob-text {
+      font-size: 13px;
+      color: var(--grey);
+      line-height: 1.75;
+      transition: color 0.3s;
+    }
+
+    /* ── DATA STRIP ── */
+    .data-strip {
+      background: var(--cream);
+      border-top: 1px solid var(--mist);
+      border-bottom: 1px solid var(--mist);
+      width: 100%;
+      padding: 0;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--mist);
+    }
+
+    .data-item {
+      background: var(--cream);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .data-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .data-unit {
+      font-size: 12px;
+      color: var(--earth);
+    }
+
+    .data-label {
+      font-size: 11px;
+      color: var(--grey);
+      line-height: 1.45;
+    }
+
+    /* ── CHAPTERS ── */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .chapter-card {
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 20px 18px;
+      transition: background 0.3s, border-color 0.3s;
+      position: relative;
+    }
+
+    .chapter-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--gold);
+    }
+
+    .ch-part {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .ch-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .ch-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.7;
+    }
+
+    /* ── CHARACTERS ── */
+    .char-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .char-card {
+      border: 1px solid var(--mist);
+      padding: 28px 20px;
+      transition: border-color 0.3s;
+    }
+
+    .char-card:hover {
+      border-color: var(--moss-light);
+    }
+
+    .char-icon {
+      font-size: 28px;
+      width: 52px;
+      height: 52px;
+      background: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--mist);
+      margin-bottom: 16px;
+    }
+
+    .char-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .char-role {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 14px;
+    }
+
+    .char-desc {
+      font-size: 13px;
+      color: var(--grey);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .char-quote {
+      padding: 16px 18px;
+      background: var(--cream);
+      border-left: 3px solid var(--moss);
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── AUTHOR ── */
+    .author-box {
+      background: var(--accent);
+      padding: 32px 24px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .author-box::after {
+      content: 'UKO';
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.04);
+      position: absolute;
+      bottom: -10px;
+      right: -5px;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .author-initial {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .author-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .author-cred {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .author-bio {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+
+    .author-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      background: var(--cream);
+      border: 1px solid var(--mist);
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+      border-radius: 2px;
+    }
+
+    /* ── FORMAT COMPARISON ── */
+    .format-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .format-card {
+      padding: 28px 20px;
+      border: 1px solid var(--mist);
+      transition: transform 0.3s;
+    }
+
+    .format-card.is-digital {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .format-card.is-print {
+      background: var(--cream);
+    }
+
+    .format-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .fmt-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .fmt-type {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .format-card.is-print .fmt-type {
+      color: var(--earth);
+    }
+
+    .fmt-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .format-card.is-print .fmt-name {
+      color: var(--ink);
+    }
+
+    .fmt-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .format-card.is-print .fmt-price {
+      color: var(--earth);
+    }
+
+    .fmt-price-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 20px;
+    }
+
+    .format-card.is-print .fmt-price-note {
+      color: var(--grey);
+    }
+
+    .fmt-list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .fmt-list li {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+
+    .format-card.is-print .fmt-list li {
+      color: var(--grey);
+      border-bottom-color: var(--mist);
+    }
+
+    .fmt-list li::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .format-card.is-print .fmt-list li::before {
+      color: var(--moss);
+    }
+
+    .fmt-btn {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      text-align: center;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.3s;
+      margin-bottom: 12px;
+    }
+
+    .btn-digital {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    .btn-digital:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-print {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-print:hover {
+      background: var(--moss);
+    }
+
+    .fmt-contact {
+      text-align: center;
+    }
+
+    .fmt-contact p {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+
+    .fmt-contact a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--grey);
+      text-decoration: none;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--mist);
+      transition: color 0.2s;
+    }
+
+    .fmt-contact a:last-child {
+      border-bottom: none;
+    }
+
+    .fmt-contact a:hover {
+      color: var(--ink);
+    }
+
+    /* ── FINAL CTA ── */
+    .final {
+      background: var(--accent);
+      width: 100%;
+      padding: 64px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 110%, rgba(196, 151, 42, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .final .inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .final-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 28px;
+      line-height: 1.75;
+    }
+
+    .final-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 6px;
+      line-height: 1;
+    }
+
+    .final-price small {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.35);
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    .final-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 24px;
+      background: #fff;
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 2px;
+      transition: background 0.3s, color 0.3s;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+      margin-bottom: 12px;
+    }
+
+    .final-btn:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .final-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.25);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--mist);
+    }
+
+    .divider.dark {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--ink);
+      width: 100%;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.18);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .affiliate-link {
+      color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    .affiliate-link:hover {
+      color: var(--gold) !important;
+    }
+
+    .footer-copy {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════════════════
+     DESKTOP RESPONSIVE
+  ══════════════════════════════════════════ */
+    @media (min-width: 768px) {
+      .inner {
+        max-width: 720px;
+        padding: 0 40px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .inner {
+        max-width: 960px;
+        padding: 0 48px;
+      }
+
+      .hero {
+        padding: 80px 0 0;
+      }
+
+      .hero-title {
+        font-size: 64px;
+      }
+
+      .hero-subtitle {
+        font-size: 20px;
+      }
+
+      .hero-desc {
+        font-size: 15px;
+        max-width: 520px;
+      }
+
+      .hero-stats {
+        margin-top: 32px;
+      }
+
+      .stat {
+        padding: 20px 16px;
+      }
+
+      .stat-num {
+        font-size: 32px;
+      }
+
+      .quote-text {
+        font-size: 24px;
+        max-width: 700px;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .section-title {
+        font-size: 36px;
+      }
+
+      .problem-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+      }
+
+      .data-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .chapter-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+      }
+
+      .char-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+
+      .format-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+      }
+
+      .final-title {
+        font-size: 48px;
+      }
+
+      .final-btn {
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Hero 2-column layout */
+      .hero-inner-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 60px;
+        align-items: start;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 48px;
+      }
+
+      .cta-box {
+        position: sticky;
+        top: 24px;
+        padding: 32px 28px;
+        border-radius: 4px;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+        width: auto;
+      }
+
+      .cta-book-mockup {
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto 20px;
+        display: block;
+        filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.22));
+        transform: perspective(600px) rotateY(-4deg);
+        transition: transform 0.4s ease, filter 0.4s ease;
+        border-radius: 2px;
+      }
+
+      .cta-book-mockup:hover {
+        transform: perspective(600px) rotateY(0deg) scale(1.02);
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.28));
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .inner {
+        max-width: 1120px;
+        padding: 0 60px;
+      }
+
+      .hero-inner-grid {
+        max-width: 1120px;
+        padding: 0 60px;
+        grid-template-columns: 1fr 420px;
+        gap: 80px;
+      }
+
+      .hero-title {
+        font-size: 72px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJ8FXWJ"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-inner-grid">
+      <div class="hero-content">
+        <div class="hero-badge">Terbit April 2026 · Cetakan Pertama</div>
+        <h1 class="hero-title">Waste<br>Management<br>Genesis</h1>
+        <p class="hero-subtitle">Kembali ke Titik 0</p>
+        <p class="hero-desc">Sebuah manifesto. Perjalanan melintasi waktu dari arkeologi sampah purba hingga kecerdasan
+          buatan dan ekoteologi — untuk membangun ulang cara kita berpikir tentang apa yang kita buang.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-num">100</div>
+            <div class="stat-label">Halaman</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">10</div>
+            <div class="stat-label">Bab Utama</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Bagian</div>
+          </div>
+        </div>
+      </div>
+      <!-- CTA box melekat di samping kanan pada desktop -->
+      <div class="cta-box">
+        <!-- Book Mockup -->
+        <a href="javascript:void(0)" onclick="handleWMGCheckout(event)" style="display:block;">
+          <img src="assets/images/mockup4.png" alt="Buku Waste Management Genesis — Kembali ke Titik 0"
+            class="cta-book-mockup" loading="eager">
+        </a>
+        <div style="text-align: center;" class="price-row">
+          <span class="price"><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 149.500</s><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 129.000</s>Rp 66.900,-</span>
+        </div>
+        <a href="javascript:void(0)" onclick="handleWMGCheckout(event)" class="cta-btn">
+          Beli Versi Digital Sekarang →
+        </a>
+        <div class="format-note">
+          <span class="format-badge">📱 Digital</span>
+          <span class="format-text">Ingin versi cetak?</span>
+          <a href="https://sampahku.com/checkout.html" target="_blank" rel="noopener"
+            class="format-print-link">Pre-Order
+            Cetakan Sekarang
+            →</a>
+        </div>
+        <p class="cta-guarantee">🔒 Pembayaran aman via Mayar</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUOTE ── -->
+  <div class="quote-block reveal">
+    <div class="inner">
+      <p class="quote-text">"Kita sering menganggap sampah sebagai akhir. Namun jika kita melihat lebih dalam melalui
+        lensa sejarah dan sains — sampah sebenarnya adalah sebuah awal. Sebuah Genesis."</p>
+      <p class="quote-attr">— Kata Pengantar, Waste Management Genesis</p>
+    </div>
+  </div>
+
+  <!-- ── MASALAH ── -->
+  <section class="section bg-paper reveal">
+    <div class="inner">
+      <div class="eyebrow">Mengapa Buku Ini??</div>
+      <h2 class="section-title">Masalah sampah kita bukan soal teknis.<br><em>Ini soal cara berpikir.</em></h2>
+      <p class="section-body">Sistem pengelolaan sampah di Indonesia terjebak pada paradigma linier
+        "Kumpul–Angkut–Buang" selama berpuluh-puluh tahun. Buku ini membedah mengapa kita gagal, dan menawarkan jalan
+        keluarnya.</p>
+      <div class="problem-list">
+        <div class="problem-card">
+          <div class="prob-num">79%</div>
+          <div class="prob-title">Plastik berakhir di TPA atau alam bebas</div>
+          <p class="prob-text">Dari 6.300 metrik ton sampah plastik, hanya 9% berhasil didaur ulang. Sisanya terkubur,
+            terbakar, atau mencemari lautan.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-num">36×</div>
+          <div class="prob-title">Lebih kuat dari CO₂</div>
+          <p class="prob-text">Gas metana dari TPA memiliki potensi pemanasan global 28–36 kali lebih merusak. TPA
+            adalah bom waktu yang nyata.</p>
+        </div>
+        <div class="problem-card">
+          <div class="prob-num">500 SM</div>
+          <div class="prob-title">Awal mula jarak psikologis kita</div>
+          <p class="prob-text">Athena Kuno menciptakan mandat "1 mil" — cikal bakal mentalitas "out of sight, out of
+            mind" yang masih kita wariskan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DATA STRIP ── -->
+  <div class="data-strip reveal">
+    <div class="data-grid">
+      <div class="data-item">
+        <div class="data-num">8.3 Miliar <span class="data-unit">Ton</span></div>
+        <div class="data-label">Plastik diproduksi sejak 1950</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">12.000 <span class="data-unit">Mt</span></div>
+        <div class="data-label">Proyeksi sampah di TPA tahun 2050</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">18%</div>
+        <div class="data-label">Emisi metana global dari TPA</div>
+      </div>
+      <div class="data-item">
+        <div class="data-num">3.7 Juta <span class="data-unit">Kg</span></div>
+        <div class="data-label">Plastik dicegat dari sungai Indonesia (2025)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ISI BUKU ── -->
+  <section class="section bg-ink reveal">
+    <div class="inner">
+      <div class="eyebrow light">Isi Buku</div>
+      <h2 class="section-title light">Lima perjalanan.<br><em>Satu tujuan.</em></h2>
+      <div class="chapter-list">
+        <div class="chapter-card">
+          <div class="ch-part">Bagian I</div>
+          <div class="ch-title">The Past</div>
+          <p class="ch-desc">Arkeologi sampah, Garbology William Rathje, dan kelahiran jarak psikologis sejak Athena
+            Kuno.</p>
+        </div>
+        <div class="chapter-card">
+          <div class="ch-part">Bagian II</div>
+          <div class="ch-title">The Present</div>
+          <p class="ch-desc">Jebakan TPA, mitos daur ulang, greenwashing, dan perdagangan sampah global yang mengecoh
+            dunia.</p>
+        </div>
+        <div class="chapter-card">
+          <div class="ch-part">Bagian III</div>
+          <div class="ch-title">The Genesis</div>
+          <p class="ch-desc">Ekonomi Sirkular 18R, kearifan Baduy & Kampung Naga, Landfill Mining, hingga
+            Waste-to-Energy.</p>
+        </div>
+        <div class="chapter-card">
+          <div class="ch-part">Bagian IV</div>
+          <div class="ch-title">The Future</div>
+          <p class="ch-desc">AI, Blockchain, Bio-Intelligence — cacing, struvite, eco-enzyme sebagai alkimia masa depan.
+          </p>
+        </div>
+        <div class="chapter-card">
+          <div class="ch-part">Bagian V</div>
+          <div class="ch-title">The Enlightenment</div>
+          <p class="ch-desc">Ekoteologi, tanggung jawab moral, dan Manifesto Sampahku sebagai Genesis peradaban baru.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── KARAKTER ── -->
+  <section class="section bg-paper reveal">
+    <div class="inner">
+      <div class="eyebrow">Dua Pemandu Perjalanan</div>
+      <h2 class="section-title">Dua suara.<br><em>Satu pertanyaan yang sama.</em></h2>
+      <div class="char-list">
+        <div class="char-card">
+          <div class="char-icon">🌿</div>
+          <div class="char-name">Abah</div>
+          <div class="char-role">Simbol Kearifan Masa Lalu</div>
+          <p class="char-desc">Penjaga memori akar, ritme alam, dan batasan etis. Abah mengingatkan bahwa leluhur telah
+            lebih dulu menjalankan Ekonomi Sirkular.</p>
+          <blockquote class="char-quote">"Dulu, apa yang kita ambil dari tanah selalu tahu jalan pulangnya ke tanah."
+          </blockquote>
+        </div>
+        <div class="char-card">
+          <div class="char-icon">⚙️</div>
+          <div class="char-name">Uko</div>
+          <div class="char-role">Representasi Generasi Masa Depan</div>
+          <p class="char-desc">ASN teknokrat yang menuntut solusi berbasis data. Uko mewakili generasi yang mewarisi
+            krisis namun percaya pada algoritma dan rekayasa.</p>
+          <blockquote class="char-quote">"Kita bisa memberinya 'mata' dan 'suara'. Titik-titik ini adalah sampah yang
+            sedang menceritakan perjalanannya pulang."</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── AUTHOR ── -->
+  <section class="section bg-cream reveal">
+    <div class="inner">
+      <div class="eyebrow">Tentang Penulis</div>
+      <h2 class="section-title">Ditulis dari kegelisahan<br><em>seorang praktisi.</em></h2>
+      <div class="author-box">
+        <div class="author-initial">T</div>
+        <div class="author-name">Moh. Tetuko Perdhana Dirgantara, SE., S.Tr.M.</div>
+        <div class="author-cred">
+          Pengelola Barang · Pengelola Sampahku.com
+        </div>
+      </div>
+      <p class="author-bio">Bukan akademisi, bukan aktivis dari forum ke forum. Uko adalah ASN Biasa yang sehari-hari
+        bergelut dengan data
+        birokrasi, sistem informasi aset pemerintah, dan realitas lapangan pengelolaan sampah di Jawa Barat.</p>
+      <p class="author-bio">Kegelisahannya lahir dari persimpangan: antara klaim rapi di atas kertas dan realitas liar
+        di lapangan. Sejak mempelajari Ex TPA Leuwi Gajah dan menyaksikan kebakaran TPA Sarimukti, ia tergerak menulis
+        buku yang bukan sekadar teori — tapi
+        sebuah manifesto aksi.</p>
+      <div class="author-tags">
+        <span class="tag">Pengelolaan Aset Publik</span>
+        <span class="tag">Waste-to-Energy</span>
+        <span class="tag">Sampahku.com</span>
+        <span class="tag">Eco-Enzyme</span>
+      </div>
+
+      <!-- ── KREDENSIAL BUKU ── -->
+      <div
+        style="margin-top:32px; padding:20px 24px; background:rgba(196,151,42,0.1); border-left:3px solid var(--gold); border-radius:2px;">
+        <p
+          style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.15em; text-transform:uppercase; color:var(--earth); margin:0 0 14px;">
+          Identitas Resmi Buku</p>
+        <div style="display:flex; flex-wrap:wrap; gap:24px;">
+          <div>
+            <p
+              style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey); margin:0 0 4px;">
+              ISBN & E-ISBN</p>
+            <p
+              style="font-family:'DM Mono',monospace; font-size:13px; color:var(--ink); margin:0; letter-spacing:0.08em; font-weight:500;">
+              978-634-296-127-8 </p>
+            <p
+              style="font-family:'DM Mono',monospace; font-size:13px; color:var(--ink); margin:0; letter-spacing:0.08em; font-weight:500;">
+              978-634-296-308-1</p>
+          </div>
+          <div>
+            <p
+              style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey); margin:0 0 4px;">
+              No. Pencatatan HAKI</p>
+            <p
+              style="font-family:'DM Mono',monospace; font-size:13px; color:var(--ink); margin:0; letter-spacing:0.08em; font-weight:500;">
+              001206565 · DJKI Kemenkumham RI</p>
+          </div>
+          <div>
+            <p
+              style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--grey); margin:0 0 4px;">
+              Penerbit</p>
+            <p
+              style="font-family:'DM Mono',monospace; font-size:13px; color:var(--ink); margin:0; letter-spacing:0.08em; font-weight:500;">
+              PT. Nas Media Indonesia · Anggota IKAPI</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FORMAT COMPARISON ── -->
+  <section class="section bg-paper reveal">
+    <div class="inner">
+      <div class="eyebrow">Pilih Format Anda</div>
+      <h2 class="section-title">Digital atau cetak —<br><em>keduanya membawa perubahan.</em></h2>
+      <div class="format-list" style="margin-top:24px">
+
+        <div class="format-card is-digital">
+          <span class="fmt-icon">📱</span>
+          <div class="fmt-type">Versi Digital · Tersedia Sekarang</div>
+          <div class="fmt-name">E-Book PDF</div>
+          <div class="fmt-price"><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 149.500</s><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 129.000</s>Rp 66.900</div>
+          <div class="fmt-price-note">Pembayaran sekali · Akses seumur hidup</div>
+          <ul class="fmt-list">
+            <li>Unduh langsung setelah pembayaran</li>
+            <li>Baca di HP, tablet, laptop, e-reader</li>
+            <li>Gambar & diagram beresolusi tinggi</li>
+            <li>Tautan sumber aktif · Tanpa ongkir</li>
+          </ul>
+          <a href="javascript:void(0)" onclick="handleWMGCheckout(event)" class="fmt-btn btn-digital">
+            Beli E-Book Sekarang → <br><small>[Dapatkan Edisi Khusus Afiliasi]</small>
+          </a>
+        </div>
+
+        <div class="format-card is-print">
+          <span class="fmt-icon">📖</span>
+          <div class="fmt-type">Versi Cetak · Hubungi Kami</div>
+          <div class="fmt-name">Buku Fisik</div>
+          <div class="fmt-price">Pre-Order</div>
+          <div class="fmt-price-note">Termasuk ongkos kirim seluruh Indonesia</div>
+          <ul class="fmt-list">
+            <li>Kertas berkualitas, jilid profesional</li>
+            <li>xii + 100 hlm · 14.5 × 20.5 cm</li>
+            <li>Cocok untuk koleksi & hadiah</li>
+            <li>per batch</li>
+          </ul>
+          <a href="/checkout.html" class="fmt-btn btn-print"
+            style="background:var(--gold); color:var(--ink); font-weight:700;">
+            Pesan Buku Fisik Sekarang (QRIS) →
+          </a>
+        </div>
+
+      </div>
+
+      <div style="margin-top: 24px; text-align: center;">
+        <a href="https://play.google.com/store/books/details?id=U8TrEQAAQBAJ&pli=1" target="_blank"
+          rel="noopener noreferrer"
+          style="font-size: 11px; color: var(--grey); text-decoration: underline; display: inline-flex; align-items: center; justify-content: center; gap: 5px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+            style="flex-shrink:0;">
+            <path
+              d="M3.608 1.608A2 2 0 0 0 3 3.064v17.872a2 2 0 0 0 .608 1.456l.076.072 10.016-10.016v-2.368L3.684 1.536l-.076.072z"
+              fill="#2196F3" />
+            <path
+              d="M17.388 15.936l-3.688-3.688v-2.368l3.688-3.688.084.048 4.368 2.488c1.248.712 1.248 1.88 0 2.592l-4.368 2.568-.084.048z"
+              fill="#FFC107" />
+            <path d="M13.7 12.248L3.608 22.34a1.94 1.94 0 0 0 2.48.096l11.3-6.5-3.688-3.688z" fill="#4CAF50" />
+            <path d="M13.7 11.752l3.688-3.688L6.088 1.564A1.94 1.94 0 0 0 3.608 1.66L13.7 11.752z" fill="#F44336" />
+          </svg>
+          <span>Buku ini telah tersedia di playstore penerbit</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final reveal">
+    <div class="inner">
+      <h2 class="final-title">Selamat datang<br>di titik nol.</h2>
+      <p class="final-sub">Tidak ada tempat bernama "luar sana" untuk membuang segala sesuatu. Bumi adalah ruang
+        tertutup — dan sudah saatnya kita berpikir seperti itu.</p>
+      <span class="final-price">
+        <small>Investasi Seumur Hidup</small>
+        <s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 149.500</s><s style="opacity:.55;font-size:.65em;margin-right:8px;font-weight:400">Rp 129.000</s>Rp 66.900
+      </span>
+      <p>
+        <a href="#" onclick="handleWMGCheckout(event)" class="final-btn">
+          Beli Sekarang →
+        </a>
+      </p>
+      <p class="final-note">Diterbitkan oleh PT. Nas Media Indonesia · Anggota IKAPI · April 2026 · ISBN
+        978-634-296-127-8 • No. HAKI 001206565</p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-brand">Waste Management Genesis</div>
+    <div class="footer-links">
+      <a href="kebijakan-privasi.html">Kebijakan Privasi</a>
+      <a href="syarat-ketentuan.html">Syarat & Ketentuan</a>
+      <a href="WMGpartners.html" class="affiliate-link">Partner Program</a>
+    </div>
+    <div class="footer-copy">© 2026 M. T. P. Dirgantara · All Rights Reserved</div>
+  </footer>
+
+  <script>
+    /* ── AUTOMATIC AFFILIATE REF TRACKER ── */
+    (function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const ref = urlParams.get('ref') || urlParams.get('affiliate') || urlParams.get('aff');
+      if (ref) {
+        localStorage.setItem('wmg_ref', ref);
+        fetch('/api/affiliate/track-click', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ affiliateId: ref })
+        }).catch(err => console.log('Tracking error:', err));
+      }
+    })();
+
+    /* ── DYNAMIC CHECKOUT HANDLER ── */
+    function buyDigitalBook(e) {
+      handleWMGCheckout(e || window.event);
+    }
+
+    async function handleWMGCheckout(e) {
+      if (e) e.preventDefault();
+      const affiliateId = localStorage.getItem('wmg_ref') || '';
+      const targetBtn = e ? e.currentTarget : null;
+
+      if (targetBtn) {
+        targetBtn.innerText = 'Memproses Pembayaran...';
+        targetBtn.style.opacity = '0.7';
+        targetBtn.style.pointerEvents = 'none';
+      }
+
+      const redirectToMayar = () => {
+        const baseUrl = 'https://sampahku.myr.id/pl/waste-management-genesis-80497';
+        const separator = baseUrl.includes('?') ? '&' : '?';
+        const targetUrl = baseUrl + (affiliateId ? separator + 'ref=' + encodeURIComponent(affiliateId) : '');
+        window.location.href = targetUrl;
+      };
+
+      try {
+        const res = await fetch('/api/payment/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ affiliateId })
+        });
+        const contentType = res.headers.get('content-type');
+        if (res.ok && contentType && contentType.includes('application/json')) {
+          const data = await res.json();
+          if (data.success && data.url) {
+            window.location.href = data.url;
+            return;
+          }
+        }
+        redirectToMayar();
+      } catch (err) {
+        console.warn('Backend payment API unavailable, redirecting directly to Mayar:', err);
+        redirectToMayar();
+      }
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  </script>
+</body>
+
+</html>

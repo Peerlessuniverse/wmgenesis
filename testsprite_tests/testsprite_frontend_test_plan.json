@@ -1,0 +1,433 @@
+[
+  {
+    "id": "TC001",
+    "title": "Purchase success confirmation after returning from payment",
+    "description": "Verifies a buyer can initiate purchase from the watch page, complete checkout in the payment UI, return to the app, and see the success confirmation.",
+    "category": "Purchase Process",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /watch"
+      },
+      {
+        "type": "action",
+        "description": "Click the purchase call-to-action to buy the Genesis Report"
+      },
+      {
+        "type": "action",
+        "description": "Complete the payment flow in the opened payment UI until it returns to the app"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a payment success confirmation is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC002",
+    "title": "Watch trailer in modal and return to landing",
+    "description": "Verifies a visitor can open the trailer modal, play the trailer, and close the modal to return to the landing page content.",
+    "category": "Landing & Trailer Modal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click the control to open the trailer modal"
+      },
+      {
+        "type": "action",
+        "description": "Press Space to start or pause the trailer playback"
+      },
+      {
+        "type": "action",
+        "description": "Click the control to close the trailer modal"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the landing page content is visible and the trailer modal is no longer shown"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC003",
+    "title": "Affiliate can view dashboard metrics when navigating directly",
+    "description": "Verifies that opening the affiliate dashboard route shows the dashboard view with metrics content when it is accessible.",
+    "category": "Affiliate Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /affiliate/dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify affiliate metrics are displayed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a tracking link is displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC004",
+    "title": "Exit-intent modal lets visitor stay on landing",
+    "description": "Verifies triggering exit intent shows the recovery modal and choosing to stay keeps the visitor on the landing page.",
+    "category": "Exit-Intent Recovery",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Move the pointer toward the top edge of the viewport to trigger exit intent"
+      },
+      {
+        "type": "action",
+        "description": "Click the modal option to stay on the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the landing page and the exit-intent modal is dismissed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC005",
+    "title": "Affiliate can register and reach dashboard",
+    "description": "Verifies a new partner can submit name and email on the affiliate page and is redirected to the dashboard where affiliate stats and a tracking link are shown.",
+    "category": "Affiliate Registration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /affiliate"
+      },
+      {
+        "type": "action",
+        "description": "Fill Partner A into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill partner.a+test@example.com into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the affiliate dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify affiliate metrics and a tracking link are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC006",
+    "title": "Affiliate sees dashboard after registering from affiliate page",
+    "description": "Verifies the end-to-end journey from affiliate registration through redirect to the dashboard where metrics are visible.",
+    "category": "Affiliate Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /affiliate"
+      },
+      {
+        "type": "action",
+        "description": "Fill Partner Dashboard Flow into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill partner.dashboard+test@example.com into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the affiliate dashboard"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify total clicks, conversions, and current balance are displayed"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC007",
+    "title": "Exit-intent modal routes to watch page to begin purchase",
+    "description": "Verifies triggering exit intent and choosing the purchase option navigates the visitor to the watch page.",
+    "category": "Exit-Intent Recovery",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Move the pointer toward the top edge of the viewport to trigger exit intent"
+      },
+      {
+        "type": "action",
+        "description": "Click the modal option to start the purchase"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user lands on the watch page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC008",
+    "title": "Affiliate registration blocks submission when a required field is missing",
+    "description": "Verifies the affiliate registration form prevents submission when required information is missing and shows a validation error.",
+    "category": "Affiliate Registration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /affiliate"
+      },
+      {
+        "type": "action",
+        "description": "Fill Partner Missing Email into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify a required-field validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the affiliate registration page"
+      }
+    ],
+    "priority": "High"
+  },
+  {
+    "id": "TC009",
+    "title": "Read key landing content after scrolling",
+    "description": "Verifies a visitor can scroll through the landing page and see the value proposition and key highlights sections.",
+    "category": "Landing & Trailer Modal",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Scroll down the landing page"
+      },
+      {
+        "type": "action",
+        "description": "Scroll further down the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the value proposition and key product highlight content are displayed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC010",
+    "title": "Cancel or abandon payment returns to watch page without success",
+    "description": "Verifies a buyer who cancels or abandons the payment flow returns to the watch page and does not see a success confirmation.",
+    "category": "Purchase Process",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /watch"
+      },
+      {
+        "type": "action",
+        "description": "Click the purchase call-to-action to buy the Genesis Report"
+      },
+      {
+        "type": "action",
+        "description": "Cancel the payment in the payment UI and return to the app"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the watch page is displayed and no payment success confirmation is shown"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC011",
+    "title": "Cookie banner appears on first visit and can be accepted",
+    "description": "Verifies the cookie consent banner appears on first visit and accepting it dismisses the banner.",
+    "category": "Cookie Consent Banner",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the cookie consent banner to appear"
+      },
+      {
+        "type": "action",
+        "description": "Accept cookies"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the cookie consent banner is dismissed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC012",
+    "title": "Cookie preferences can be set and banner is dismissed",
+    "description": "Verifies a visitor can open cookie preferences, change choices, confirm them, and the banner is dismissed afterward.",
+    "category": "Cookie Consent Banner",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the cookie consent banner to appear"
+      },
+      {
+        "type": "action",
+        "description": "Open cookie preferences"
+      },
+      {
+        "type": "action",
+        "description": "Select a non-default preference choice"
+      },
+      {
+        "type": "action",
+        "description": "Confirm preferences"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the cookie consent banner is dismissed"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC013",
+    "title": "Cookie consent choice persists across routes within the session",
+    "description": "Verifies that after accepting cookies, navigating to other routes does not show the cookie banner again during the same run.",
+    "category": "Cookie Consent Banner",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the cookie consent banner to appear"
+      },
+      {
+        "type": "action",
+        "description": "Accept cookies"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to go to the watch page"
+      },
+      {
+        "type": "action",
+        "description": "Click the link to go to the affiliate page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the cookie consent banner is not visible"
+      }
+    ],
+    "priority": "Medium"
+  },
+  {
+    "id": "TC014",
+    "title": "Affiliate dashboard handles full page reload gracefully",
+    "description": "Verifies reloading the affiliate dashboard page does not crash and provides a clear visible path to re-register if state is lost.",
+    "category": "Affiliate Dashboard",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /affiliate"
+      },
+      {
+        "type": "action",
+        "description": "Fill Partner Reload Test into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill partner.reload+test@example.com into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "action",
+        "description": "Press F5"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the page renders without a blank screen or crash"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify there is a visible way to return to affiliate registration"
+      }
+    ],
+    "priority": "Low"
+  },
+  {
+    "id": "TC015",
+    "title": "Affiliate registration validates invalid email format",
+    "description": "Verifies the registration form rejects an invalid email format and shows an email validation error without completing registration.",
+    "category": "Affiliate Registration",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /affiliate"
+      },
+      {
+        "type": "action",
+        "description": "Fill Partner Invalid Email into the name field"
+      },
+      {
+        "type": "action",
+        "description": "Fill invalid-email into the email field"
+      },
+      {
+        "type": "action",
+        "description": "Submit the registration form"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify an email validation error is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the user remains on the affiliate registration page"
+      }
+    ],
+    "priority": "Low"
+  }
+]

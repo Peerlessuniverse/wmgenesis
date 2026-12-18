@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E0J5Z9C5ZF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-E0J5Z9C5ZF');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function (w, d, s, l, i) {
+      w[l] = w[l] || []; w[l].push({
+        'gtm.start':
+          new Date().getTime(), event: 'gtm.js'
+      }); var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-5KJ8FXWJ');</script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kasih Terima Semesta — Waste Management Genesis</title>
+  <meta name="description"
+    content="Kasih terima semesta. Terima kasih atas konfirmasi Anda. Silakan unduh e-book resmi Waste Management Genesis: Kembali ke Titik 0 secara gratis.">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0d0d0c;
+      --paper: #f9f7f2;
+      --cream: #f0ece1;
+      --moss: #3d5a3e;
+      --forest: #162c1d;
+      --gold: #c4972a;
+      --gold-light: #dfb248;
+      --gold-glow: rgba(196, 151, 42, 0.35);
+      --grey: #8a857b;
+      --border: rgba(255, 255, 255, 0.08);
+      --card-bg: rgba(255, 255, 255, 0.03);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--ink);
+      color: var(--paper);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ── AMBIENT GLOW ── */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(196, 151, 42, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 10% 40%, rgba(61, 90, 62, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 90% 70%, rgba(196, 151, 42, 0.08) 0%, transparent 50%);
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* ── MAIN WRAPPER ── */
+    .page-container {
+      position: relative;
+      z-index: 2;
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 50px 20px 80px;
+    }
+
+    /* ── BRAND TOP ── */
+    .brand-top {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--paper);
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .brand-logo:hover {
+      opacity: 1;
+    }
+
+    .brand-logo img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px rgba(196, 151, 42, 0.4);
+    }
+
+    /* ── HERO BANNER ── */
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 44px 36px;
+      text-align: center;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: rgba(196, 151, 42, 0.12);
+      border: 1px solid rgba(196, 151, 42, 0.3);
+      border-radius: 50px;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      box-shadow: 0 0 15px rgba(196, 151, 42, 0.15);
+      animation: fadeInDown 0.8s ease;
+    }
+
+    .badge-pill .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+      animation: dotPulse 1.8s infinite;
+    }
+
+    @keyframes dotPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 0.5;
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5.5vw, 48px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #ffffff 0%, #e2ded4 50%, var(--gold-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(15px, 2.2vw, 17px);
+      color: rgba(249, 247, 242, 0.75);
+      max-width: 620px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    /* ── AUTHOR LETTER ── */
+    .letter-box {
+      background: rgba(15, 15, 13, 0.6);
+      border: 1px dashed rgba(196, 151, 42, 0.3);
+      border-radius: 12px;
+      padding: 24px 28px;
+      text-align: left;
+      margin: 0 auto 32px;
+      max-width: 680px;
+      position: relative;
+    }
+
+    .letter-quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      top: 10px;
+      left: 14px;
+    }
+
+    .letter-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.85);
+      line-height: 1.8;
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter-sign {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--gold-light);
+      font-size: 15px;
+    }
+
+    /* ── PRODUCT DOWNLOAD CARD ── */
+    .download-card {
+      background: linear-gradient(135deg, rgba(30, 58, 36, 0.35) 0%, rgba(20, 20, 18, 0.7) 100%);
+      border: 1px solid rgba(196, 151, 42, 0.4);
+      border-radius: 16px;
+      padding: 36px 30px;
+      margin-bottom: 36px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(61, 90, 62, 0.2);
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .download-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 28px 20px;
+        gap: 24px;
+      }
+    }
+
+    .book-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .book-visual img {
+      width: 100%;
+      max-width: 200px;
+      height: auto;
+      border-radius: 8px;
+      filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.7));
+      transition: transform 0.3s ease;
+    }
+
+    .book-visual:hover img {
+      transform: scale(1.03) translateY(-4px);
+    }
+
+    .download-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+
+    @media (max-width: 700px) {
+      .download-details {
+        text-align: center;
+        align-items: center;
+      }
+    }
+
+    .book-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .book-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .book-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 16px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 700px) {
+      .book-meta-grid {
+        display: inline-grid;
+        text-align: left;
+      }
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-item span {
+      color: var(--gold);
+    }
+
+    /* ── BIG 3D DOWNLOAD BUTTON ── */
+    .btn-action-download {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 16px 28px;
+      margin-top: 10px;
+      background: linear-gradient(135deg, #d4af37 0%, #f6e297 30%, #c4972a 70%, #a67c1e 100%);
+      color: #0d0d0c;
+      text-decoration: none;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(196, 151, 42, 0.4), 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-action-download::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.6) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: rotate(25deg);
+      animation: btnShimmer 3.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes btnShimmer {
+      0% {
+        left: -60%;
+      }
+
+      30%,
+      100% {
+        left: 140%;
+      }
+    }
+
+    .btn-action-download:hover {
+      background: linear-gradient(135deg, #e0bc46 0%, #fff0b3 30%, #d4a737 70%, #b88b23 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(196, 151, 42, 0.55), 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .btn-action-download:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 12px rgba(196, 151, 42, 0.3);
+    }
+
+    /* ── LIGHT GREEN ACTION BUTTON VARIANT (HIJAU MUDA) ── */
+    .btn-action-green {
+      background: linear-gradient(135deg, #10b981 0%, #86efac 35%, #22c55e 75%, #15803d 100%) !important;
+      color: #05240c !important;
+      border: 1px solid rgba(255, 255, 255, 0.7) !important;
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.4), 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 0 rgba(0, 0, 0, 0.25) !important;
+    }
+
+    .btn-action-green:hover {
+      background: linear-gradient(135deg, #34d399 0%, #bbf7d0 35%, #4ade80 75%, #16a34a 100%) !important;
+      color: #031707 !important;
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.6), 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+    }
+
+    .btn-action-green .btn-text-main {
+      color: #05240c !important;
+    }
+
+    .btn-action-green .btn-text-sub {
+      color: rgba(5, 36, 12, 0.8) !important;
+    }
+
+    .btn-action-green .btn-icon-circle {
+      background: rgba(5, 36, 12, 0.15) !important;
+    }
+
+    .btn-action-green .btn-icon-circle svg {
+      stroke: #05240c !important;
+    }
+
+    .btn-secondary-green {
+      background: rgba(34, 197, 94, 0.12) !important;
+      border-color: rgba(74, 222, 128, 0.45) !important;
+      color: #86efac !important;
+    }
+
+    .btn-secondary-green:hover {
+      background: rgba(34, 197, 94, 0.25) !important;
+      border-color: #4ade80 !important;
+      color: #bbf7d0 !important;
+      box-shadow: 0 0 16px rgba(74, 222, 128, 0.3) !important;
+    }
+
+    .btn-icon-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      background: rgba(13, 13, 12, 0.12);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .btn-icon-circle svg {
+      width: 20px;
+      height: 20px;
+      stroke: #0d0d0c;
+      animation: bounceDown 2s infinite ease-in-out;
+    }
+
+    @keyframes bounceDown {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(3px);
+      }
+    }
+
+    .btn-text-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.25;
+    }
+
+    .btn-text-main {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #0d0d0c;
+    }
+
+    .btn-text-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(13, 13, 12, 0.8);
+      margin-top: 2px;
+    }
+
+    /* ── ACCESS & DOWNLOAD COUNTER BADGE ── */
+    .download-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+      padding: 7px 16px;
+      background: rgba(196, 151, 42, 0.08);
+      border: 1px solid rgba(196, 151, 42, 0.28);
+      border-radius: 50px;
+      color: rgba(249, 247, 242, 0.85);
+      font-size: 12.5px;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0.02em;
+      transition: all 0.3s ease;
+      align-self: flex-start;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 700px) {
+      .download-counter-badge {
+        align-self: center;
+      }
+    }
+
+    .counter-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+      display: inline-block;
+      animation: counterPulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes counterPulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.4);
+        opacity: 0.5;
+      }
+    }
+
+    .download-counter-badge strong {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+
+    .counter-bump {
+      animation: bump 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes bump {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.4);
+        color: #fff;
+        text-shadow: 0 0 10px var(--gold);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    /* ── GUIDELINES / STEPS ── */
+    .steps-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 30px;
+      margin-bottom: 36px;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 650px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.6;
+    }
+
+    /* ── UPGRADE OPTIONS / COMMUNITY ── */
+    .community-box {
+      background: linear-gradient(180deg, rgba(61, 90, 62, 0.2) 0%, rgba(15, 15, 13, 0.4) 100%);
+      border: 1px solid rgba(61, 90, 62, 0.4);
+      border-radius: 16px;
+      padding: 32px 28px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .community-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .community-desc {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 580px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .community-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.35);
+      border-top: 1px solid var(--border);
+      padding-top: 28px;
+    }
+
+    .page-footer a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      margin: 0 6px;
+      transition: color 0.2s;
+    }
+
+    .page-footer a:hover {
+      color: var(--gold);
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJ8FXWJ" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- Ambient Light -->
+  <div class="ambient-glow"></div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="page-container">
+
+    <!-- Brand Header -->
+    <header class="brand-top">
+      <a href="/" class="brand-logo">
+        <img src="/favicon.png" alt="Genesis Emblem">
+        <span>Waste Management Genesis</span>
+      </a>
+    </header>
+
+    <!-- Main Hero Thank You Card -->
+    <main>
+      <section class="hero-card">
+        <div class="badge-pill">
+          <span class="pulse-dot"></span>
+          <span>Konfirmasi Sukses · Hak Akses Dibuka</span>
+        </div>
+
+        <h1 class="hero-title">Terima Kasih</h1>
+        <p class="hero-subtitle">
+          Akses Anda berhasil dibuka. 🌱<br>
+          Terima kasih telah mengambil langkah pertama bersama Sampahku.<br>
+          Waste Management Genesis — Kembali ke Titik 0 (Nol) sekarang sudah menjadi bagian dari perjalanan Anda.
+        </p>
+
+        <!-- Personal Note from Author -->
+        <div class="letter-box">
+          <div class="letter-quote-mark">“</div>
+          <p class="letter-text">
+            Bukan berarti Anda harus mempercayai semua isinya. Justru kami ingin Anda mengujinya sendiri.
+          </p>
+          <div class="letter-sign">
+            — Salam Hangat & Kasih Terima Semesta
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Showcase Box -->
+      <section class="download-card">
+        <div class="book-visual">
+          <img src="/assets/images/book-mockup.png" alt="Mockup Buku Waste Management Genesis"
+            onerror="this.src='/public/assets/images/book-mockup.png'">
+        </div>
+
+        <div class="download-details">
+          <span class="book-tag">📖 KARYA INI DIBUAT UNTUK DIPERTANGGUNGJAWABKAN</span>
+          <h2 class="book-name">Buku ini diterbitkan secara resmi dan memiliki:</h2>
+
+          <div class="book-meta-grid">
+            <div class="meta-item"><span>Format:</span> Dokumen Digital (PDF)</div>
+            <div class="meta-item"><span>Ukuran:</span> ~8.4 MB (High-Res)</div>
+            <div class="meta-item"><span>ISBN:</span> 978-634-296-127-8</div>
+            <div class="meta-item"><span>E-ISBN:</span> 978-634-296-308-1</div>
+            <div class="meta-item"><span>No. HAKI:</span> 001206565 (Kemenkumham RI)</div>
+            <div class="meta-item"><span>Penerbit:</span> PT. Nas Media Indonesia (IKAPI)</div>
+          </div>
+
+          <a href="https://sampahku.myr.id/pl/waste-management-genesis-76138" class="btn-action-download"
+            id="btn-main-download" target="_blank" rel="noopener noreferrer" onclick="handleDownloadClick(event)">
+            <div class="btn-icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <div class="btn-text-block">
+              <span class="btn-text-main">UNDUH E-BOOK SEKARANG (PDF)</span>
+              <span class="btn-text-sub">Klik untuk Langsung Mengunduh File Resmi</span>
+            </div>
+          </a>
+
+          <!-- Real-time Live Access Counter (Terus Berubah akan muncul nanti)
+          <div class="download-counter-badge" id="download-counter-badge">
+            <span class="counter-pulse-dot"></span>
+            <span>Telah diakses oleh: <strong id="download-count-number">18</strong> orang</span>
+          </div>-->
+        </div>
+      </section>
+
+      <!-- Quick Guidance -->
+      <section class="steps-section">
+        <h3 class="section-heading">
+          <span>📖</span> Cara Terbaik Membaca & Memaksimalkan E-Book Ini
+        </h3>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-title">Simpan File di Perangkat Anda</div>
+            <div class="step-desc">
+              Unduh melalui tombol di atas dan simpan di Google Drive, Apple Books, atau folder pribadi Anda agar dapat
+              dibaca kapan saja tanpa koneksi internet.
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-title">Fokus pada Bab "Titik Nol"</div>
+            <div class="step-desc">
+              Pahami dekonstruksi cara pandang terhadap pengelolaan sampah sebelum melangkah ke strategi teknis dan
+              model finansial sirkular.
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-title">Terapkan Solusi di Lingkungan Anda</div>
+            <div class="step-desc">
+              Setiap bab dilengkapi studi kasus nyata dan rumus perhitungan yang langsung bisa dieksekusi di skala rumah
+              tangga, bisnis, maupun industri.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Notice Section -->
+      <section class="community-box" style="margin-bottom: 40px; text-align: center;">
+        <h3 class="community-title" style="color: var(--gold-light); font-size: 20px;">KENAPA AKSES GRATIS INI TIDAK
+          SELAMANYA?</h3>
+        <p class="community-desc" style="max-width: 620px; margin: 0 auto 16px;">
+          Kami ingin satu hal menjadi jelas: kami mengajak Anda melihat persoalan sampah langsung dari akarnya. E-Book
+          ini kami berikan gratis untuk sementara waktu bukan karena tidak bernilai, melainkan agar gagasannya
+          menjangkau sebanyak mungkin orang terlebih dahulu.
+        </p>
+        <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.7); margin-bottom: 16px;">
+          E-Book ini sekarang juga telah resmi tersedia dalam versi berbayar di Google Play Books:
+        </p>
+        <a href="https://play.google.com/store/books/details?id=U8TrEQAAQBAJ" target="_blank" rel="noopener noreferrer"
+          class="btn-secondary" style="margin-bottom: 18px;">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
+              style="flex-shrink:0;">
+              <path
+                d="M3.608 1.608A2 2 0 0 0 3 3.064v17.872a2 2 0 0 0 .608 1.456l.076.072 10.016-10.016v-2.368L3.684 1.536l-.076.072z"
+                fill="#2196F3" />
+              <path
+                d="M17.388 15.936l-3.688-3.688v-2.368l3.688-3.688.084.048 4.368 2.488c1.248.712 1.248 1.88 0 2.592l-4.368 2.568-.084.048z"
+                fill="#FFC107" />
+              <path d="M13.7 12.248L3.608 22.34a1.94 1.94 0 0 0 2.48.096l11.3-6.5-3.688-3.688z" fill="#4CAF50" />
+              <path d="M13.7 11.752l3.688-3.688L6.088 1.564A1.94 1.94 0 0 0 3.608 1.66L13.7 11.752z" fill="#F44336" />
+            </svg>
+          </span>
+          Lihat Waste Management Genesis di Google Play Books
+        </a>
+        <p class="community-desc" style="margin: 0 auto; font-size: 13px; color: rgba(255, 255, 255, 0.6);">
+          Karena itu, akses gratis yang kami buka di halaman ini akan kami tutup resmi pada <br><strong
+            style="color: #fff;">30 September 2026</strong>. Manfaatkan kesempatan ini sebaik-baiknya.
+        </p>
+      </section>
+
+      <!-- Next Steps & Recommendations -->
+      <section class="community-box" style="text-align: left; padding: 36px 30px; margin-bottom: 40px;">
+        <div style="text-align: center; margin-bottom: 32px;">
+          <h3 class="community-title">Sekarang, apa yang bisa Anda lakukan dengan pengetahuan ini?</h3>
+          <p class="community-desc" style="margin-bottom: 0;">
+            Anda sudah mendapatkan pengetahuannya. Sekarang pilihan di tangan Anda untuk melangkah lebih jauh.
+          </p>
+        </div>
+
+        <!-- Second Showcase Box: Panduan Praktis -->
+        <section class="download-card">
+          <div class="book-visual">
+            <img src="/assets/images/Cara Mengelola Limbah Tanpa Menyita Waktu dan Kewarasan.png"
+              alt="Panduan Cara Mengelola Limbah Tanpa Menyita Waktu dan Kewarasan"
+              onerror="this.src='/public/assets/images/book-mockup.png'">
+          </div>
+
+          <div class="download-details">
+            <span class="book-tag">MULAI DARI YANG PALING SEDERHANA</span>
+            <h2 class="book-name">♻️ Cara Mengelola Limbah Tanpa Menyita Waktu dan Kewarasan</h2>
+
+            <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.7); line-height: 1.5; margin: 0;">
+              Panduan praktis untuk memulai mengelola limbah tanpa membuatnya menjadi pekerjaan tambahan yang
+              melelahkan.
+            </p>
+
+            <div style="margin: 4px 0;">
+              <span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 8px;">Rp
+                99.000</span>
+              <span style="color: var(--gold); font-size: 1.25em; font-weight: 700;">Rp 49.000</span>
+            </div>
+
+            <a href="https://sampahku.myr.id/pl/Cara-Mengelola-Limbah-Tanpa-Menyita-Waktu-dan-Kewarasan"
+              class="btn-action-download btn-action-green" target="_blank" rel="noopener noreferrer"
+              onclick="handleDownloadClick(event)">
+              <div class="btn-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </div>
+              <div class="btn-text-block">
+                <span class="btn-text-main">SAYA MAU MULAI</span>
+                <span class="btn-text-sub">Akses Panduan Praktis Siap Terap</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Third Showcase Box: Audiobook -->
+        <div style="text-align: center; margin: 40px 0 20px;">
+          <h3 class="community-title" style="font-size: 20px; margin-bottom: 8px;">
+            Ada gagasan yang cukup penting untuk dibaca.<br>
+            Tapi ada juga gagasan yang layak didengarkan.
+          </h3>
+          <p class="community-desc" style="margin-bottom: 0;">
+            Jika Anda tidak selalu punya waktu untuk membuka PDF, kami menyediakan format audiobook. Dengarkan saat
+            perjalanan, bekerja, berolahraga, atau ketika Anda hanya ingin memberi ruang bagi sebuah gagasan untuk masuk
+            lebih dalam.
+          </p>
+        </div>
+
+        <section class="download-card">
+          <div class="book-visual">
+            <img src="/assets/images/copyaudiobook.png" alt="Mockup Audiobook Waste Management Genesis"
+              onerror="this.src='/public/assets/images/copyaudiobook.png'">
+          </div>
+
+          <div class="download-details">
+            <span class="book-tag">🎧 FORMAT AUDIOBOOK RESMI · AUDIO DIGITAL</span>
+            <h2 class="book-name">Audiobook — Waste Management Genesis</h2>
+
+            <p style="font-size: 13.5px; color: rgba(255, 255, 255, 0.7); line-height: 1.5; margin: 0;">
+              Anda sudah mendapatkan pengetahuannya. Kini Anda dapat selalu membawa gagasan itu bersama Anda di mana
+              saja.
+            </p>
+
+            <div style="margin: 4px 0;">
+              <span style="text-decoration: line-through; opacity: 0.6; font-size: 0.9em; margin-right: 8px;">Rp
+                175.000</span>
+              <span style="color: var(--gold); font-size: 1.25em; font-weight: 700;">Rp 63.000</span>
+            </div>
+
+            <a href="https://sampahku.myr.id/pl/audiobook-waste-management-genesis"
+              class="btn-action-download btn-action-green" target="_blank" rel="noopener noreferrer"
+              onclick="handleDownloadClick(event)">
+              <div class="btn-icon-circle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </div>
+              <div class="btn-text-block">
+                <span class="btn-text-main">SAYA MAU MENDENGARKANNYA</span>
+                <span class="btn-text-sub">Akses Instan Format Audio Berkualitas Tinggi</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Fourth Showcase Box -->
+        <div style="text-align: center; margin: 40px 0 20px;">
+          <p class="community-desc"
+            style="font-family: 'DM Mono', monospace; font-size: 12px; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px;">
+            Perjalanan Anda Masih Panjang
+          </p>
+          <h3 class="community-title" style="font-size: 20px; margin-bottom: 8px;">
+            Bagi yang ingin melangkah lebih jauh, menjadi bagian dari solusi
+          </h3>
+          <p class="community-desc" style="margin-bottom: 0;">
+            Jelajahi Ekosistem Sampahku dan gunakan program ini sebagai sarana untuk aksi nyata solusi
+            pengelolaan sampah.
+          </p>
+        </div>
+
+        <!-- Community Links -->
+        <div class="community-links" style="margin-top: 28px;">
+          <a href="https://web.mayar.id/sign-in/referral/IbYvxIq" class="btn-secondary btn-secondary-green">
+            <span>🤝</span> Bergabung Partner Program (Affiliate)
+          </a>
+          <a href="https://sampahku.myr.id" class="btn-secondary btn-secondary-green" target="_blank"
+            rel="noopener noreferrer">
+            <span>💼</span> Panduan Lainnya di Sampahku
+          </a>
+          <a href="/" class="btn-secondary">
+            <span>🏠</span> Beranda
+          </a>
+        </div>
+
+      </section>
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>© 2026 Waste Management Genesis · Semua hak dilindungi</p>
+      <p style="margin-top:4px;">ISBN 978-634-296-127-8 (Cetak) · E-ISBN 978-634-296-308-1 (Digital) · No. HAKI
+        001206565 · PT. Nas Media Indonesia (IKAPI)</p>
+      <p style="margin-top:10px;">
+        <a href="/">Beranda</a> ·
+        <a href="https://web.mayar.id/sign-in/referral/IbYvxIq">Partner Program</a> ·
+        <a href="/syarat-ketentuan.html">Syarat & Ketentuan</a> ·
+        <a href="/kebijakan-privasi.html">Kebijakan Privasi</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <!-- Confetti Celebration Script -->
+  <script>
+    function triggerCelebration() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#c4972a', '#dfb248', '#f6e297', '#3d5a3e', '#ffffff'];
+
+      for (let i = 0; i < 80; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          r: Math.random() * 6 + 3,
+          d: Math.random() * 80,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.floor(Math.random() * 10) - 10,
+          tiltAngleIncremental: (Math.random() * 0.07) + .05,
+          tiltAngle: 0,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.5) * 14 - 3,
+          gravity: 0.15,
+          opacity: 1
+        });
+      }
+
+      let animationFrame;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = false;
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.opacity -= 0.008;
+
+          if (p.opacity > 0) {
+            active = true;
+            ctx.beginPath();
+            ctx.lineWidth = p.r / 2;
+            ctx.strokeStyle = p.color;
+            ctx.globalAlpha = Math.max(0, p.opacity);
+            ctx.moveTo(p.x + p.tilt + p.r, p.y);
+            ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+            ctx.stroke();
+          }
+        });
+
+        if (active) {
+          animationFrame = requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          cancelAnimationFrame(animationFrame);
+        }
+      }
+
+      draw();
+    }
+
+    // --- Live Download & Access Counter ---
+    const DEFAULT_START_COUNT = 18;
+    let currentDownloadCount = DEFAULT_START_COUNT;
+
+    async function initDownloadCounter() {
+      const countEl = document.getElementById('download-count-number');
+      if (!countEl) return;
+
+      // Load cached count first from localStorage
+      const cached = localStorage.getItem('wmg_download_access_count');
+      if (cached) {
+        currentDownloadCount = Math.max(DEFAULT_START_COUNT, parseInt(cached, 10) || DEFAULT_START_COUNT);
+        countEl.textContent = currentDownloadCount;
+      }
+
+      // Fetch latest accumulated count from server API
+      try {
+        const res = await fetch('/api/stats/downloads');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && typeof data.count === 'number') {
+            currentDownloadCount = Math.max(DEFAULT_START_COUNT, data.count);
+            localStorage.setItem('wmg_download_access_count', currentDownloadCount);
+            animateCounterNumber(countEl, currentDownloadCount);
+          }
+        }
+      } catch (err) {
+        console.log('Using local counter cache:', err);
+      }
+    }
+
+    function animateCounterNumber(elem, target) {
+      let current = parseInt(elem.textContent, 10) || DEFAULT_START_COUNT;
+      if (current === target) return;
+
+      const stepTime = 30;
+      const step = target > current ? 1 : -1;
+      const timer = setInterval(() => {
+        current += step;
+        elem.textContent = current;
+        if (current === target) clearInterval(timer);
+      }, stepTime);
+    }
+
+    async function handleDownloadClick(event) {
+      // Trigger celebration confetti
+      triggerCelebration();
+
+      // Optimistically increment locally
+      currentDownloadCount++;
+      const countEl = document.getElementById('download-count-number');
+      if (countEl) {
+        countEl.textContent = currentDownloadCount;
+        countEl.classList.add('counter-bump');
+        setTimeout(() => countEl.classList.remove('counter-bump'), 350);
+      }
+      localStorage.setItem('wmg_download_access_count', currentDownloadCount);
+
+      // Send increment to backend API
+      try {
+        const res = await fetch('/api/stats/downloads/click', { method: 'POST' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.success && typeof data.count === 'number') {
+            currentDownloadCount = Math.max(currentDownloadCount, data.count);
+            if (countEl) countEl.textContent = currentDownloadCount;
+            localStorage.setItem('wmg_download_access_count', currentDownloadCount);
+          }
+        }
+      } catch (err) {
+        console.log('Recorded click locally:', err);
+      }
+    }
+
+    // Auto trigger soft celebration and counter init on load
+    window.addEventListener('load', () => {
+      initDownloadCounter();
+      setTimeout(triggerCelebration, 600);
+    });
+  </script>
+</body>
+
+</html>

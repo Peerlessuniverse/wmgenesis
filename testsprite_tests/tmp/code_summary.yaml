@@ -1,0 +1,69 @@
+version: "2"
+type: frontend
+tech_stack:
+  - TypeScript
+  - React (Vite)
+  - Tailwind CSS
+  - Framer Motion
+  - Better-SQLite3 (Server)
+  - Express (Server)
+routes:
+  - path: /
+    file: src/components/LandingView.tsx
+    auth_required: false
+    description: Landing page with trailer and info
+  - path: /watch
+    file: src/components/WatchView.tsx
+    auth_required: false
+    description: Documentary video player and buy portal
+  - path: /affiliate
+    file: src/components/AffiliateView.tsx
+    auth_required: false
+    description: Partner registration page
+  - path: /affiliate/dashboard
+    file: src/components/AffiliateDashboard.tsx
+    auth_required: false
+    description: Affiliate tracking and stats dashboard
+features:
+  - name: Affiliate Registration
+    description: Register as a partner and receive a tracking link
+    files:
+      - src/components/AffiliateView.tsx
+      - server.ts
+    entry_route: /affiliate
+    user_interactions:
+      - Fill registration form (name, email)
+      - Click "Join Program" button
+      - See redirected Mayar page and then Dashboard
+    api_calls:
+      - method: POST
+        endpoint: /api/affiliate/register
+    auth_required: false
+  - name: Purchase Process
+    description: Buying Genesis Report ebook via Mayar
+    files:
+      - src/components/WatchView.tsx
+      - server.ts
+    entry_route: /watch
+    user_interactions:
+      - Click "Miliki Sekarang" button
+      - Complete payment via Mayar
+      - View "Pembayaran Berhasil" message
+    api_calls:
+      - method: POST
+        endpoint: /api/payment/create
+    auth_required: false
+  - name: Exit-Intent Recovery
+    description: Engagement popup when user tries to leave
+    files:
+      - src/App.tsx
+      - src/components/Shared.tsx
+    entry_route: /
+    user_interactions:
+      - Move mouse to top of viewport
+      - Click "Gak Jadi Keluar" or "Miliki Sekarang" in modal
+    auth_required: false
+known_limitations:
+  - issue: Dashboard login is not yet persistent across sessions
+    location: src/components/AffiliateView.tsx
+    impact: Users must "register" again if they reload to see dashboard contents

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "TC001",
+    "title": "test_affiliate_registration_api",
+    "description": "Verify that the POST /api/affiliate/register endpoint correctly registers a new affiliate partner when provided with valid name and email, returns appropriate success response, and handles validation errors for missing required fields."
+  },
+  {
+    "id": "TC002",
+    "title": "test_payment_creation_api",
+    "description": "Verify that the POST /api/payment/create endpoint initiates a payment process for purchasing the Genesis Report ebook, integrates correctly with Mayar payment gateway, and returns confirmation of payment initiation or failure."
+  }
+]

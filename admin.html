@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E0J5Z9C5ZF"></script>
+  <script>
+    const BOOK_PRICE_IDR = 66900; // sinkron dengan pricing.ts
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-E0J5Z9C5ZF');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5KJ8FXWJ');</script>
+  <!-- End Google Tag Manager -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard & Arsitektur System — Waste Management Genesis</title>
+  <meta name="description"
+    content="Dashboard Admin untuk mengelola batch cetak, alokasi antrean pesanan, dan arsitektur transaksi Firestore.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0f0f0d;
+      --paper: #f9f7f2;
+      --cream: #f0ece1;
+      --moss: #3d5a3e;
+      --earth: #8b6914;
+      --gold: #c4972a;
+      --gold-light: #e8c15a;
+      --mist: #e8e4d9;
+      --grey: #7a7670;
+      --accent: #1a472a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Background noise texture & glow */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.6;
+    }
+
+    /* ── HEADER & NAV ── */
+    .top-nav {
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 15, 13, 0.6);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .admin-badge-nav {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid #ef4444;
+      color: #fca5a5;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* ── MAIN CONTAINER ── */
+    .container {
+      flex: 1;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── DASHBOARD HEADER ── */
+    .dash-header {
+      margin-bottom: 32px;
+    }
+
+    .dash-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 5vw, 36px);
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .dash-title span {
+      color: var(--gold);
+    }
+
+    .dash-subtitle {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* ── KPI GRID ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .kpi-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ── ADMIN CARD ── */
+    .admin-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 28px;
+      margin-bottom: 32px;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── TABLES ── */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.5);
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-sm-gold {
+      padding: 6px 12px;
+      background: var(--gold);
+      color: var(--ink);
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-sm-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-sm-outline {
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-sm-outline:hover {
+      background: rgba(196, 151, 42, 0.15);
+    }
+
+    /* ── SIMULATOR FORM ── */
+    .sim-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 4px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+    }
+
+    /* ── CODE PREVIEWS ── */
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #091a10;
+      padding: 10px 16px;
+      border-radius: 4px 4px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    pre {
+      background: #05120a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0 0 4px 4px;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    .keyword { color: #f472b6; }
+    .string { color: #a3e635; }
+    .number { color: #fbbf24; }
+    .comment { color: #64748b; font-style: italic; }
+    .function { color: #38bdf8; }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .page-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJ8FXWJ"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <!-- PASSWORD AUTH OVERLAY FOR ADMIN -->
+  <div id="admin-auth-overlay" style="position:fixed; inset:0; background:#0b2413; z-index:99999; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div style="max-width:420px; width:100%; background:rgba(255,255,255,0.06); border:1px solid var(--gold); border-radius:12px; padding:32px; text-align:center; box-shadow:0 25px 60px rgba(0,0,0,0.8);">
+      <span style="font-size:48px; display:block; margin-bottom:12px;">🔒</span>
+      <h2 style="font-family:'Playfair Display',serif; font-size:24px; color:var(--gold); margin-bottom:8px;">Portal Admin Terkunci</h2>
+      <p style="font-size:13px; color:rgba(255,255,255,0.7); margin-bottom:24px;">Masukkan kata sandi Admin untuk mengelola antrean batch dan memverifikasi pembayaran.</p>
+      
+      <form onsubmit="handleAdminLogin(event)">
+        <div style="margin-bottom:16px;">
+          <input type="password" id="admin-password-input" class="search-input" placeholder="Masukkan Password Admin" required style="text-align:center; font-size:16px; letter-spacing:0.15em;">
+        </div>
+        <div id="login-error-msg" style="display:none; color:#fca5a5; font-size:12px; margin-bottom:12px;">❌ Password Admin Salah!</div>
+        <button type="submit" id="btn-login-submit" class="btn-sm-gold" style="width:100%; padding:14px; font-size:13px;">Buka Akses Admin →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header class="top-nav">
+    <div class="nav-container">
+      <a href="/" class="brand-logo">Waste Management Genesis</a>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="admin-badge-nav">🔐 ADMIN PORTAL</span>
+        <button onclick="handleAdminLogout()" class="btn-sm-outline" style="border-color:#ef4444; color:#fca5a5; padding:4px 10px; font-size:11px;">🚪 Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- DASHBOARD HEADER -->
+    <section class="dash-header">
+      <h1 class="dash-title">Admin Dashboard <span>& Managing Batch</span></h1>
+      <p class="dash-subtitle">Rekapitulasi alamat pengiriman, verifikasi bukti transfer, dan pemantauan kuota target 5.000 buku fisik (250 Batch).</p>
+    </section>
+
+    <!-- TARGET GOAL PROGRESS BAR (5.000 BUKU FISIK) -->
+    <section class="admin-card" style="background:linear-gradient(135deg, #071f10 0%, #0b2413 100%); border:1px solid var(--gold); margin-bottom:24px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+        <div>
+          <h2 style="font-family:'Playfair Display',serif; font-size:20px; color:var(--gold); margin-bottom:4px;">🎯 Progress Target Cetak Edisi Fisik (Maksimal 5.000 Buku)</h2>
+          <p style="font-size:12px; color:rgba(255,255,255,0.7);">Sistem mencatat transaksi kontinu tanpa reset hingga mencapai 5.000 eksemplar terkonfirmasi (250 Batch x 20 Slot).</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:'DM Mono',monospace; font-size:22px; font-weight:700; color:#34d399;" id="target-kpi-text">0 / 5.000 Buku</div>
+          <div style="font-size:11px; color:rgba(255,255,255,0.5);" id="target-batch-text">Batch #1 dari 250</div>
+        </div>
+      </div>
+      <!-- Bar Target -->
+      <div style="background:rgba(255,255,255,0.1); height:12px; border-radius:6px; overflow:hidden; border:1px solid rgba(255,255,255,0.15);">
+        <div id="target-progress-bar" style="width:0%; height:100%; background:linear-gradient(90deg, #34d399, #f59e0b); border-radius:6px; transition:width 0.5s ease;"></div>
+      </div>
+    </section>
+
+    <!-- KPI METRICS GRID -->
+    <div class="kpi-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+      <div class="kpi-card">
+        <div class="kpi-label">Order Terkonfirmasi</div>
+        <div class="kpi-value" id="kpi-confirmed" style="color:#34d399;">0 Order</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Menunggu Verifikasi</div>
+        <div class="kpi-value" id="kpi-pending" style="color:#fbbf24;">0 Order</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Order Ditolak</div>
+        <div class="kpi-value" id="kpi-rejected" style="color:#fca5a5;">0 Order</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Batch Aktif (Slot/20)</div>
+        <div class="kpi-value" id="kpi-active-batch">Batch #1 (0/20)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Omset Bruto</div>
+        <div class="kpi-value" id="kpi-revenue">Rp 0</div>
+      </div>
+    </div>
+
+    <!-- TUGAS/SIMULATOR TESTING PAJAK/ORDER BARU -->
+    <section class="admin-card">
+      <div class="card-title-row">
+        <h2 class="card-title">⚡ Simulasikan Pembayaran Order Baru (Admin Tester)</h2>
+        <span style="font-family:'DM Mono', monospace; font-size:11px; color:var(--gold);">Uji Coba Auto-Roll Over Batch (Max 20)</span>
+      </div>
+
+      <form class="sim-form" onsubmit="runAdminSimOrder(event)">
+        <input type="text" id="admin-sim-name" class="search-input" placeholder="Nama Pemesan (misal: Budi Santoso)" required>
+        <input type="text" id="admin-sim-phone" class="search-input" placeholder="No. WhatsApp (misal: 081987654321)" required>
+        <button type="submit" class="btn-sm-gold" style="padding:12px 20px;">+ Process Paid Order</button>
+      </form>
+
+      <div id="admin-sim-alert" style="display:none; padding:16px; background:rgba(52,211,153,0.1); border:1px solid #34d399; border-radius:4px; margin-top:16px; font-size:13px;">
+        ✅ Order berhasil diproses! Pemesan dialokasikan ke <strong>Batch #<span id="alert-batch">1</span> (Slot <span id="alert-slot">1</span>/20)</strong>.
+      </div>
+    </section>
+
+    <!-- REKAPITULASI ORDER & ALAMAT PENGIRIMAN -->
+    <section class="admin-card">
+      <div class="card-title-row" style="flex-direction:column; align-items:flex-start; gap:16px;">
+        <div style="display:flex; justify-content:space-between; width:100%; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <h2 class="card-title">📋 Rekapitulasi Order & Alamat Pengiriman Buku</h2>
+            <p style="font-size:12px; color:rgba(255,255,255,0.6); margin-top:2px;">Rekapitulasi lengkap alamat pembeli untuk pengiriman kurir percetakan PT. Nas Media Indonesia.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button onclick="exportShippingCSV()" class="btn-sm-gold" style="background:#10b981; color:#fff; font-size:12px;">📥 Ekspor Alamat (CSV)</button>
+            <button onclick="copyAddressesToClipboard()" class="btn-sm-outline" style="border-color:var(--gold); color:var(--gold); font-size:12px;">📋 Salin Daftar Alamat</button>
+            <a href="/order.html" target="_blank" class="btn-sm-outline" style="font-size:12px;">👁️ Lacak Pemesan (/order.html)</a>
+          </div>
+        </div>
+
+        <!-- FILTER TABS -->
+        <div style="display:flex; gap:8px; border-bottom:1px solid rgba(255,255,255,0.1); width:100%; padding-bottom:8px;">
+          <button onclick="filterOrders('ALL')" id="filter-tab-ALL" class="btn-tab-filter active-filter">Semua Order (<span id="count-tab-all">0</span>)</button>
+          <button onclick="filterOrders('PAID')" id="filter-tab-PAID" class="btn-tab-filter">🟢 Terkonfirmasi (<span id="count-tab-paid">0</span>)</button>
+          <button onclick="filterOrders('PENDING')" id="filter-tab-PENDING" class="btn-tab-filter">🟡 Menunggu (<span id="count-tab-pending">0</span>)</button>
+          <button onclick="filterOrders('REJECTED')" id="filter-tab-REJECTED" class="btn-tab-filter">🔴 Ditolak (<span id="count-tab-rejected">0</span>)</button>
+        </div>
+      </div>
+
+      <style>
+        .btn-tab-filter {
+          background: rgba(255,255,255,0.05);
+          border: 1px solid rgba(255,255,255,0.1);
+          color: rgba(255,255,255,0.7);
+          padding: 6px 14px;
+          border-radius: 20px;
+          font-size: 12px;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+        .btn-tab-filter:hover { background: rgba(255,255,255,0.15); color: #fff; }
+        .btn-tab-filter.active-filter {
+          background: var(--gold);
+          color: #0b2413;
+          border-color: var(--gold);
+          font-weight: 700;
+        }
+      </style>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Nama Pemesan & No. WA</th>
+              <th style="min-width:220px;">Alamat Lengkap Pengiriman</th>
+              <th>Qty Buku</th>
+              <th>Batch / Slot</th>
+              <th>Status Transaksi</th>
+              <th>Tindakan Admin</th>
+            </tr>
+          </thead>
+          <tbody id="order-table-body">
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL BUKTI TRANSFER & VERIFIKASI ADMIN -->
+  <div id="proof-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:9999; padding:20px; overflow-y:auto;">
+    <div style="max-width:540px; margin:40px auto; background:#0b2413; border:1px solid var(--gold); border-radius:12px; padding:28px; color:#fff; position:relative; box-shadow:0 25px 60px rgba(0,0,0,0.7);">
+      <button onclick="closeProofModal()" style="position:absolute; top:16px; right:16px; background:none; border:none; color:#fff; font-size:24px; cursor:pointer;">&times;</button>
+      <h3 style="font-family:'Playfair Display',serif; font-size:22px; color:var(--gold); margin-bottom:6px;">🔍 Verifikasi Bukti Transfer Admin</h3>
+      <p style="font-size:12px; color:rgba(255,255,255,0.6); margin-bottom:20px;">Periksa foto bukti transfer dan konfirmasikan nomor antrean untuk pemesan.</p>
+
+      <!-- Gambar Bukti Transfer -->
+      <div style="text-align:center; background:#05120a; border:1px solid rgba(255,255,255,0.1); border-radius:8px; padding:16px; margin-bottom:20px;">
+        <img id="modal-proof-img" src="" alt="Bukti Transfer" style="max-width:100%; max-height:240px; border-radius:6px; border:1px solid var(--gold);">
+        <p id="modal-no-img-text" style="display:none; color:rgba(255,255,255,0.5); font-size:12px; padding:20px 0;">(Foto Bukti Transfer Terlampir)</p>
+      </div>
+
+      <!-- Data Order -->
+      <div style="background:rgba(255,255,255,0.05); border-radius:6px; padding:16px; font-size:13px; margin-bottom:24px; line-height:1.7;">
+        <p>Order ID: <strong id="modal-order-id" style="color:var(--gold);">WMG-ORD-1001</strong></p>
+        <p>Nama Pemesan: <strong id="modal-name">Rian Permana</strong></p>
+        <p>No. WhatsApp: <strong id="modal-phone">081234567890</strong></p>
+        <p>Alamat Kirim: <span id="modal-address">Jl. Ir. H. Juanda No. 90, Dago, Bandung</span></p>
+        <p>Jumlah Pesanan: <strong id="modal-qty">1 Buku (Rp 66.900)</strong></p>
+        <p>Status: <span id="modal-status" style="color:#fbbf24; font-weight:700;">🟡 PENDING (Menunggu Verifikasi)</span></p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button id="btn-modal-confirm" onclick="confirmOrderFromModal()" class="btn-sm-gold" style="flex:1; padding:14px; font-size:13px; text-align:center;">
+          ✅ Konfirmasi & Alokasikan Batch
+        </button>
+        <button id="btn-modal-reject" onclick="rejectOrderFromModal()" class="btn-sm-outline" style="border-color:#ef4444; color:#fca5a5; flex:1; padding:14px; font-size:13px; text-align:center;">
+          ❌ Tolak Pembayaran
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <p>© 2026 Waste Management Genesis · Admin Console</p>
+  </footer>
+
+  <script>
+    let activeModalOrderId = null;
+    let allAdminOrders = [];
+    let currentFilterTab = 'ALL';
+
+    async function loadAdminData() {
+      let apiOrders = [];
+      try {
+        const res = await fetch('/api/orders');
+        const data = await res.json();
+        if (data.success && data.orders) {
+          apiOrders = data.orders;
+        }
+      } catch (err) {
+        console.warn('Failed to load admin orders from API:', err);
+      }
+
+      // Read local storage orders as well
+      let localOrders = [];
+      try {
+        localOrders = JSON.parse(localStorage.getItem('wmg_orders') || '[]');
+      } catch (e) {}
+
+      // Merge API orders and LocalStorage orders, deduplicating by order_id
+      const mergedMap = new Map();
+      apiOrders.forEach(o => mergedMap.set(o.order_id, o));
+      localOrders.forEach(o => {
+        if (!mergedMap.has(o.order_id)) {
+          mergedMap.set(o.order_id, o);
+        } else {
+          // If local has updated payment_status, use it
+          const existing = mergedMap.get(o.order_id);
+          if (o.payment_status && o.payment_status !== existing.payment_status) {
+            existing.payment_status = o.payment_status;
+            existing.queue_number = o.queue_number || existing.queue_number;
+            existing.batch_number = o.batch_number || existing.batch_number;
+            existing.slot_number = o.slot_number || existing.slot_number;
+          }
+        }
+      });
+
+      allAdminOrders = Array.from(mergedMap.values());
+
+      const totalConfirmed = allAdminOrders.filter(o => o.payment_status === 'PAID').length;
+      const totalPending = allAdminOrders.filter(o => o.payment_status === 'PENDING').length;
+      const totalRejected = allAdminOrders.filter(o => o.payment_status === 'REJECTED').length;
+      
+      const totalBooks = allAdminOrders.filter(o => o.payment_status === 'PAID').reduce((sum, o) => sum + (parseInt(o.quantity) || 1), 0);
+      const currentBatch = Math.floor(totalBooks / 20) + 1;
+      const currentSlot = totalBooks % 20;
+      const totalRevenue = totalBooks * BOOK_PRICE_IDR;
+
+      // Update Target 5.000 Books Progress Bar
+      const targetPct = Math.min(100, Math.round((totalBooks / 5000) * 100));
+      document.getElementById('target-kpi-text').textContent = `${totalBooks.toLocaleString('id-ID')} / 5.000 Buku`;
+      document.getElementById('target-batch-text').textContent = `Batch #${currentBatch} dari 250 (${currentSlot}/20 slot)`;
+      document.getElementById('target-progress-bar').style.width = `${targetPct}%`;
+
+      // Update KPI Grid Cards
+      document.getElementById('kpi-confirmed').textContent = `${totalConfirmed} Order (${totalBooks} Buku)`;
+      document.getElementById('kpi-pending').textContent = `${totalPending} Order`;
+      document.getElementById('kpi-rejected').textContent = `${totalRejected} Order`;
+      document.getElementById('kpi-active-batch').textContent = `Batch #${currentBatch} (${currentSlot}/20)`;
+      document.getElementById('kpi-revenue').textContent = `Rp ${totalRevenue.toLocaleString('id-ID')}`;
+
+      // Update Tab Counts
+      document.getElementById('count-tab-all').textContent = allAdminOrders.length;
+      document.getElementById('count-tab-paid').textContent = totalConfirmed;
+      document.getElementById('count-tab-pending').textContent = totalPending;
+      document.getElementById('count-tab-rejected').textContent = totalRejected;
+
+      // Render Table
+      renderFilteredOrdersTable();
+    }
+
+    function filterOrders(filterName) {
+      currentFilterTab = filterName;
+      document.querySelectorAll('.btn-tab-filter').forEach(btn => btn.classList.remove('active-filter'));
+      const activeTab = document.getElementById(`filter-tab-${filterName}`);
+      if (activeTab) activeTab.classList.add('active-filter');
+      renderFilteredOrdersTable();
+    }
+
+    function renderFilteredOrdersTable() {
+      const tbody = document.getElementById('order-table-body');
+      tbody.innerHTML = '';
+
+      let filteredList = allAdminOrders;
+      if (currentFilterTab === 'PAID') filteredList = allAdminOrders.filter(o => o.payment_status === 'PAID');
+      if (currentFilterTab === 'PENDING') filteredList = allAdminOrders.filter(o => o.payment_status === 'PENDING');
+      if (currentFilterTab === 'REJECTED') filteredList = allAdminOrders.filter(o => o.payment_status === 'REJECTED');
+
+      if (filteredList && filteredList.length > 0) {
+        filteredList.forEach(ord => {
+          const tr = document.createElement('tr');
+          const isPending = (ord.payment_status === 'PENDING');
+          const isRejected = (ord.payment_status === 'REJECTED');
+
+          let statusBadge = `<span style="color:#34d399; font-weight:700;">🟢 PAID</span>`;
+          let batchText = `Batch #${ord.batch_number || 1} (Slot ${ord.slot_number || 1}/20)`;
+          let actionBtn = `
+            <a href="https://wa.me/${(ord.phone || '').replace(/[^0-9]/g,'')}?text=Konfirmasi%20Pemesanan%20Buku%20Waste%20Management%20Genesis%0A%0AHalo%20${encodeURIComponent(ord.customer_name || ord.name || 'Pemesan')}%2C%0APembayaran%20Anda%20telah%20kami%20terima.%0A%0ANo.%20Antrean%3A%20%23${ord.queue_number || 1}%0AStatus%20Batch%3A%20Batch%20${ord.batch_number || 1}%20(Slot%20ke-${ord.slot_number || 1}%20dari%2020)%0A%0APantau%20status%20progres%20batch%20di%3A%20https%3A%2F%2Fsampahku2026.web.app%2Forder.html%3ForderId%3D${encodeURIComponent(ord.order_id)}" target="_blank" class="btn-sm-gold">💬 Kirim WA Notif</a>
+          `;
+
+          if (isPending) {
+            statusBadge = `<span style="color:#fbbf24; font-weight:700;">🟡 PENDING</span>`;
+            batchText = `<span style="color:#fbbf24;">⏳ Menunggu</span>`;
+            actionBtn = `
+              <button onclick="openProofModal('${ord.order_id}')" class="btn-sm-gold" style="background:#f59e0b; color:#fff;">🖼️ Cek Bukti Transfer</button>
+            `;
+          } else if (isRejected) {
+            statusBadge = `<span style="color:#fca5a5; font-weight:700;">🔴 REJECTED</span>`;
+            batchText = `<span style="color:#fca5a5;">❌ Ditolak</span>`;
+            actionBtn = `<span style="font-size:11px; color:#fca5a5;">Ditolak Admin</span>`;
+          }
+
+          tr.innerHTML = `
+            <td><code>${ord.order_id}</code></td>
+            <td>
+              <strong>${ord.customer_name || ord.name || 'Pemesan'}</strong><br>
+              <span style="font-size:12px; color:rgba(255,255,255,0.6);">${ord.phone || '-'}</span>
+            </td>
+            <td style="font-size:12px; line-height:1.4; color:rgba(255,255,255,0.9);">${ord.address || '-'}</td>
+            <td><strong>${ord.quantity || 1} Buku</strong></td>
+            <td>${batchText}</td>
+            <td>${statusBadge}</td>
+            <td>${actionBtn}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } else {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:rgba(255,255,255,0.5); padding:24px;">Belum ada data transaksi pada kategori ini.</td></tr>`;
+      }
+    }
+
+    function exportShippingCSV() {
+      const paidOrders = allAdminOrders.filter(o => o.payment_status === 'PAID');
+      if (paidOrders.length === 0) {
+        alert('Belum ada data pengiriman terkonfirmasi (PAID) untuk diekspor.');
+        return;
+      }
+
+      let csvContent = 'data:text/csv;charset=utf-8,Order ID,Nama Pemesan,No WhatsApp,Alamat Pengiriman,Jumlah Buku,No Antrean,Batch Number,Slot Number,Tanggal Order\n';
+      paidOrders.forEach(o => {
+        const cleanAddress = `"${(o.address || '').replace(/"/g, '""')}"`;
+        const cleanName = `"${(o.customer_name || o.name || '').replace(/"/g, '""')}"`;
+        csvContent += `${o.order_id},${cleanName},${o.phone},${cleanAddress},${o.quantity || 1},#${o.queue_number || 1},Batch #${o.batch_number || 1},Slot ${o.slot_number || 1},"${o.created_at || ''}"\n`;
+      });
+
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `Rekap_Alamat_Pengiriman_WMG_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function copyAddressesToClipboard() {
+      const paidOrders = allAdminOrders.filter(o => o.payment_status === 'PAID');
+      if (paidOrders.length === 0) {
+        alert('Belum ada data alamat terkonfirmasi.');
+        return;
+      }
+
+      let text = '📋 DAFTAR REKAPITULASI ALAMAT PENGIRIMAN BUKU WMG\n\n';
+      paidOrders.forEach((o, idx) => {
+        text += `${idx + 1}. [${o.order_id}] ${o.customer_name || o.name} (${o.phone})\n`;
+        text += `   Alamat: ${o.address || '-'}\n`;
+        text += `   Antrean #${o.queue_number || 1} | Batch #${o.batch_number || 1} (Slot ${o.slot_number || 1}/20) | ${o.quantity || 1} Buku\n\n`;
+      });
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert('📋 Daftar alamat pengiriman berhasil disalin ke clipboard!');
+      }).catch(err => {
+        alert('Gagal menyalin alamat: ' + err.message);
+      });
+    }
+
+    async function openProofModal(orderId) {
+      activeModalOrderId = orderId;
+      const ord = allAdminOrders.find(o => o.order_id === orderId);
+      if (ord) {
+        document.getElementById('modal-order-id').textContent = ord.order_id;
+        document.getElementById('modal-name').textContent = ord.customer_name || ord.name || 'Pemesan';
+        document.getElementById('modal-phone').textContent = ord.phone || '-';
+        document.getElementById('modal-address').textContent = ord.address || '-';
+        document.getElementById('modal-qty').textContent = `${ord.quantity || 1} Buku (Total: Rp ${((ord.quantity || 1) * BOOK_PRICE_IDR).toLocaleString('id-ID')})`;
+        document.getElementById('modal-status').textContent = `🟡 ${ord.payment_status || 'PENDING'}`;
+
+        const imgElem = document.getElementById('modal-proof-img');
+        const noImgText = document.getElementById('modal-no-img-text');
+
+        if (ord.transfer_proof && ord.transfer_proof.startsWith('data:image')) {
+          imgElem.src = ord.transfer_proof;
+          imgElem.style.display = 'inline-block';
+          noImgText.style.display = 'none';
+        } else {
+          imgElem.style.display = 'none';
+          noImgText.style.display = 'block';
+        }
+
+        document.getElementById('proof-modal').style.display = 'block';
+      }
+    }
+
+    function closeProofModal() {
+      document.getElementById('proof-modal').style.display = 'none';
+      activeModalOrderId = null;
+    }
+
+    async function confirmOrderFromModal() {
+      if (!activeModalOrderId) return;
+      const btn = document.getElementById('btn-modal-confirm');
+      btn.textContent = 'Memproses...';
+      btn.disabled = true;
+
+      let confirmedData = null;
+      try {
+        const res = await fetch('/api/orders/confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: activeModalOrderId })
+        });
+        const data = await res.json();
+        if (data.success && data.order) {
+          confirmedData = data.order;
+        }
+      } catch (err) {
+        console.warn('Backend confirm API error, updating local storage:', err);
+      }
+
+      try {
+        let savedList = JSON.parse(localStorage.getItem('wmg_orders') || '[]');
+        let paidBooks = savedList.filter(o => o.payment_status === 'PAID').reduce((sum, o) => sum + (parseInt(o.quantity) || 1), 0);
+        let ord = savedList.find(o => o.order_id === activeModalOrderId);
+        
+        if (!ord) {
+          ord = allAdminOrders.find(o => o.order_id === activeModalOrderId);
+          if (ord) savedList.unshift(ord);
+        }
+
+        if (ord) {
+          ord.payment_status = 'PAID';
+          if (confirmedData) {
+            ord.queue_number = confirmedData.queue_number;
+            ord.batch_number = confirmedData.batch_number;
+            ord.slot_number = confirmedData.slot_number;
+          } else {
+            ord.queue_number = paidBooks + 1;
+            ord.batch_number = Math.floor(paidBooks / 20) + 1;
+            ord.slot_number = (paidBooks % 20) + 1;
+          }
+          localStorage.setItem('wmg_orders', JSON.stringify(savedList));
+          localStorage.setItem('wmg_latest_order', JSON.stringify(ord));
+          
+          alert(`✅ Order ${activeModalOrderId} BERHASIL dikonfirmasi! Nomor Antrean #${ord.queue_number}, Batch #${ord.batch_number} (Slot ${ord.slot_number}/20) telah dialokasikan.`);
+        }
+      } catch (e) {
+        console.warn('LocalStorage confirm update error:', e);
+      }
+
+      closeProofModal();
+      loadAdminData();
+      btn.textContent = '✅ Konfirmasi & Alokasikan Batch';
+      btn.disabled = false;
+    }
+
+    async function rejectOrderFromModal() {
+      if (!activeModalOrderId) return;
+      if (!confirm('Apakah Anda yakin ingin MENOLAK bukti transfer pesanan ini?')) return;
+
+      try {
+        await fetch('/api/orders/reject', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId: activeModalOrderId })
+        });
+      } catch (err) {}
+
+      try {
+        let savedList = JSON.parse(localStorage.getItem('wmg_orders') || '[]');
+        let ord = savedList.find(o => o.order_id === activeModalOrderId);
+        if (ord) {
+          ord.payment_status = 'REJECTED';
+          localStorage.setItem('wmg_orders', JSON.stringify(savedList));
+        }
+        let latest = JSON.parse(localStorage.getItem('wmg_latest_order') || '{}');
+        if (latest && (latest.order_id === activeModalOrderId || latest.orderId === activeModalOrderId)) {
+          latest.payment_status = 'REJECTED';
+          localStorage.setItem('wmg_latest_order', JSON.stringify(latest));
+        }
+      } catch (e) {}
+
+      alert(`❌ Order ${activeModalOrderId} telah ditolak.`);
+      closeProofModal();
+      loadAdminData();
+    }
+
+    async function resetAllBatches() {
+      if (!confirm('Apakah Anda yakin ingin mereset SEMUA batch dan antrean pesanan kembali ke 0?')) return;
+      try {
+        const res = await fetch('/api/orders/reset', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+          alert('✅ Semua batch dan antrean pesanan telah berhasil direset ke 0!');
+          loadAdminData();
+        }
+      } catch (err) {
+        alert('Gagal mereset batch: ' + err.message);
+      }
+    }
+
+    async function runAdminSimOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('admin-sim-name').value.trim();
+      const phone = document.getElementById('admin-sim-phone').value.trim();
+
+      if (!name || !phone) return;
+
+      try {
+        const res = await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerName: name,
+            phone: phone,
+            address: 'Alamat Admin Simulator',
+            quantity: 1,
+            autoConfirm: true
+          })
+        });
+
+        const data = await res.json();
+        if (data.success && data.order) {
+          document.getElementById('alert-batch').textContent = data.order.batch_number;
+          document.getElementById('alert-slot').textContent = data.order.slot_number;
+          document.getElementById('admin-sim-alert').style.display = 'block';
+          
+          document.getElementById('admin-sim-name').value = '';
+          document.getElementById('admin-sim-phone').value = '';
+
+          loadAdminData();
+        }
+      } catch (err) {
+        alert('Gagal memproses order simulator: ' + err.message);
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      if (e) e.preventDefault();
+      const pwd = document.getElementById('admin-password-input').value.trim();
+      const errBox = document.getElementById('login-error-msg');
+      const btn = document.getElementById('btn-login-submit');
+
+      btn.textContent = 'Memverifikasi Password...';
+      btn.disabled = true;
+      errBox.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: pwd })
+        });
+        const data = await res.json();
+
+        if (data.success && data.token) {
+          sessionStorage.setItem('wmg_admin_auth', data.token);
+          document.getElementById('admin-auth-overlay').style.display = 'none';
+          document.getElementById('admin-password-input').value = '';
+          loadAdminData();
+        } else {
+          errBox.textContent = '❌ ' + (data.message || 'Password Admin Salah!');
+          errBox.style.display = 'block';
+        }
+      } catch (err) {
+        errBox.textContent = '❌ Password Admin Salah!';
+        errBox.style.display = 'block';
+      } finally {
+        btn.textContent = 'Buka Akses Admin →';
+        btn.disabled = false;
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem('wmg_admin_auth');
+      document.getElementById('admin-auth-overlay').style.display = 'flex';
+    }
+
+    // Auto-check authentication state on load
+    (function checkAdminAuth() {
+      const auth = sessionStorage.getItem('wmg_admin_auth');
+      if (auth) {
+        document.getElementById('admin-auth-overlay').style.display = 'none';
+        loadAdminData();
+      } else {
+        document.getElementById('admin-auth-overlay').style.display = 'flex';
+      }
+    })();
+  </script>
+
+</body>
+
+</html>

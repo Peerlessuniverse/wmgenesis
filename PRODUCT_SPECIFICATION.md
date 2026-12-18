@@ -31,9 +31,9 @@
 *   **Automated Link Generator**: Generates unique tracking URLs for social media.
 
 ### 3.4. Secure Payment Integration
-*   **Mayar Payment Network**: Fully integrated for IDR payments (Bank Transfer, E-Wallets).
-*   **Server-Side Security**: Payment links are generated via the backend to protect API keys.
-*   **Webhook Automation**: Automated sale confirmation and balance updates upon successful payment.
+* **Mayar Payment Gateway**: Checkout mengarah ke payment link produk Mayar yang sudah ada; pembayaran dikonfirmasi lewat webhook.
+* **Server-Side Security**: Payment links are generated via the backend to protect API keys.
+* **Webhook Automation**: Automated sale confirmation and balance updates upon receiving Mayar webhooks (`/api/webhook/mayar?secret=...`).
 
 ## 4. Technical Architecture
 
@@ -49,8 +49,8 @@
 *   **Table `sales_history`**: Records transactions, associated affiliate IDs, and commission status.
 
 ## 5. Monetization Model
-*   **Product Price**: Rp 150.000,- (Genesis Report Ebook).
-*   **Affiliate Commission**: 45% (Rp 67.500,-) per verified sale.
+*   **Product Price**: Rp 66.900,- (Genesis Report Ebook; harga coret Rp 149.500 dan Rp 129.000).
+*   **Affiliate Commission**: 45% (Rp 30.105,-) per verified sale.
 
 ## 6. Current Roadmap (Status: Development)
 *   [x] Initial Landing UI.

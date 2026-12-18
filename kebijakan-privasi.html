@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-E0J5Z9C5ZF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-E0J5Z9C5ZF');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-5KJ8FXWJ');</script>
+  <!-- End Google Tag Manager -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kebijakan Privasi — Waste Management Genesis</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0f0f0d;
+    --paper: #f9f7f2;
+    --cream: #f0ece1;
+    --moss: #3d5a3e;
+    --earth: #8b6914;
+    --earth-light: #c4972a;
+    --mist: #e8e4d9;
+    --grey: #7a7670;
+    --accent: #1a472a;
+    --gold: #c4972a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  .topbar {
+    background: var(--accent);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .topbar-back {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .topbar-back:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--accent);
+    padding: 40px 24px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,151,42,0.12);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,151,42,0.08);
+  }
+
+  .hero-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .hero-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+  }
+
+  /* ── CONTENT ── */
+  .content-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* Table of contents */
+  .toc {
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .toc-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--earth);
+    margin-bottom: 12px;
+  }
+
+  .toc ol {
+    list-style: none;
+    counter-reset: toc-counter;
+  }
+
+  .toc ol li {
+    counter-increment: toc-counter;
+    padding: 4px 0;
+  }
+
+  .toc ol li::before {
+    content: counter(toc-counter, decimal-leading-zero) ". ";
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    margin-right: 6px;
+  }
+
+  .toc ol li a {
+    font-size: 13px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+
+  .toc ol li a:hover { color: var(--earth); }
+
+  /* Sections */
+  .policy-section {
+    margin-bottom: 44px;
+    padding-bottom: 44px;
+    border-bottom: 1px solid var(--mist);
+  }
+
+  .policy-section:last-child {
+    border-bottom: none;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .policy-body {
+    font-size: 14px;
+    color: #3a3830;
+    line-height: 1.85;
+    margin-bottom: 14px;
+  }
+
+  .policy-body:last-child { margin-bottom: 0; }
+
+  .policy-list {
+    list-style: none;
+    margin: 12px 0 16px 0;
+  }
+
+  .policy-list li {
+    font-size: 14px;
+    color: #3a3830;
+    padding: 5px 0 5px 20px;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .policy-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+  }
+
+  .highlight-box {
+    background: var(--cream);
+    border-left: 3px solid var(--moss);
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .highlight-box p {
+    font-size: 13px;
+    color: #3a3830;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .highlight-box strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Contact box */
+  .contact-box {
+    background: var(--accent);
+    padding: 28px 24px;
+    border-radius: 2px;
+    margin-top: 48px;
+  }
+
+  .contact-box .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .contact-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .contact-box p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .contact-link:hover { opacity: 0.7; }
+
+  /* Footer */
+  .page-footer {
+    text-align: center;
+    padding: 20px 20px 28px;
+    border-top: 1px solid var(--mist);
+  }
+
+  .page-footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.2);
+    line-height: 1.8;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ══════════════════════════════════════════
+     DESKTOP RESPONSIVE
+  ══════════════════════════════════════════ */
+  @media (min-width: 768px) {
+    .content-wrap { max-width: 720px; padding: 48px 40px 80px; }
+    .hero-inner { max-width: 720px; padding: 0 40px; }
+    .topbar { padding: 20px 40px; }
+  }
+
+  @media (min-width: 1024px) {
+    .content-wrap {
+      max-width: 960px;
+      padding: 64px 48px 100px;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    /* TOC sticky sidebar on desktop */
+    .toc {
+      position: sticky;
+      top: 32px;
+      margin-bottom: 0;
+      grid-column: 1;
+    }
+
+    /* Main content takes right column */
+    .toc ~ * {
+      grid-column: 2;
+    }
+
+    .hero-inner { max-width: 960px; padding: 0 48px; }
+    .hero-title { font-size: 48px; }
+    .topbar { padding: 20px 48px; }
+    .page-footer { padding: 24px 48px 32px; }
+  }
+
+  @media (min-width: 1280px) {
+    .content-wrap { max-width: 1120px; padding: 64px 60px 100px; grid-template-columns: 260px 1fr; }
+    .hero-inner { max-width: 1120px; padding: 0 60px; }
+    .topbar { padding: 20px 60px; }
+  }
+</style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5KJ8FXWJ"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+<!-- ── TOPBAR ── -->
+<nav class="topbar">
+  <a href="index.html" class="topbar-brand">Waste Management Genesis</a>
+  <a href="index.html" class="topbar-back">← Kembali</a>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Dokumen Legal</div>
+    <h1 class="hero-title">Kebijakan Privasi</h1>
+    <p class="hero-meta">Terakhir diperbarui: Mei 2026 · Waste Management Genesis</p>
+  </div>
+</header>
+
+<!-- ── CONTENT ── -->
+<main class="content-wrap">
+
+  <!-- TOC -->
+  <div class="toc reveal">
+    <p class="toc-label">Daftar Isi</p>
+    <ol>
+      <li><a href="#s1">Informasi yang Kami Kumpulkan</a></li>
+      <li><a href="#s2">Cara Kami Menggunakan Informasi</a></li>
+      <li><a href="#s3">Berbagi Informasi dengan Pihak Ketiga</a></li>
+      <li><a href="#s4">Cookies dan Teknologi Pelacakan</a></li>
+      <li><a href="#s5">Keamanan Data</a></li>
+      <li><a href="#s6">Hak Anda sebagai Pengguna</a></li>
+      <li><a href="#s7">Tautan ke Situs Pihak Ketiga</a></li>
+      <li><a href="#s8">Perubahan Kebijakan Privasi</a></li>
+      <li><a href="#s9">Hubungi Kami</a></li>
+    </ol>
+  </div>
+
+  <!-- Intro -->
+  <div class="policy-section reveal">
+    <p class="policy-body">Kebijakan Privasi ini menjelaskan bagaimana <strong>Waste Management Genesis</strong> ("kami", "situs ini") mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda saat mengunjungi halaman ini atau melakukan pembelian produk kami.</p>
+    <p class="policy-body">Dengan menggunakan situs ini, Anda menyetujui praktik yang dijelaskan dalam kebijakan ini.</p>
+  </div>
+
+  <!-- 01 -->
+  <div id="s1" class="policy-section reveal">
+    <p class="section-num">01</p>
+    <h2 class="section-heading">Informasi yang Kami Kumpulkan</h2>
+    <p class="policy-body">Kami dapat mengumpulkan informasi berikut ketika Anda berinteraksi dengan situs ini:</p>
+    <ul class="policy-list">
+      <li><strong>Informasi identitas</strong> — nama dan alamat email yang Anda berikan saat mendaftar notifikasi atau membeli produk.</li>
+      <li><strong>Data transaksi</strong> — rincian pembelian yang diproses melalui platform Scalev.com sebagai payment gateway.</li>
+      <li><strong>Data penggunaan</strong> — halaman yang dikunjungi, durasi kunjungan, dan perangkat yang digunakan, dikumpulkan secara anonim melalui layanan analitik.</li>
+      <li><strong>Data komunikasi</strong> — pesan yang Anda kirim melalui formulir kontak atau WhatsApp.</li>
+    </ul>
+    <div class="highlight-box">
+      <p><strong>Catatan penting:</strong> Kami tidak menyimpan data kartu kredit atau informasi pembayaran sensitif. Seluruh transaksi diproses dan diamankan oleh Scalev.com.</p>
+    </div>
+  </div>
+
+  <!-- 02 -->
+  <div id="s2" class="policy-section reveal">
+    <p class="section-num">02</p>
+    <h2 class="section-heading">Cara Kami Menggunakan Informasi</h2>
+    <p class="policy-body">Informasi yang kami kumpulkan digunakan untuk:</p>
+    <ul class="policy-list">
+      <li>Memproses dan mengonfirmasi pembelian e-book atau buku cetak.</li>
+      <li>Mengirim file produk digital setelah pembayaran berhasil.</li>
+      <li>Mengirim email notifikasi tentang peluncuran, pembaruan, atau konten terkait buku — hanya jika Anda mendaftar secara sukarela.</li>
+      <li>Meningkatkan kualitas halaman dan pengalaman pengguna berdasarkan data anonim.</li>
+      <li>Merespons pertanyaan atau permintaan yang Anda ajukan.</li>
+    </ul>
+  </div>
+
+  <!-- 03 -->
+  <div id="s3" class="policy-section reveal">
+    <p class="section-num">03</p>
+    <h2 class="section-heading">Berbagi Informasi dengan Pihak Ketiga</h2>
+    <p class="policy-body">Kami tidak menjual, menyewakan, atau memperdagangkan informasi pribadi Anda kepada pihak ketiga untuk tujuan komersial.</p>
+    <p class="policy-body">Informasi dapat dibagikan kepada:</p>
+    <ul class="policy-list">
+      <li><strong>Scalev.com</strong> — sebagai platform pembayaran yang memproses transaksi Anda.</li>
+      <li><strong>Mailketing</strong> — sebagai layanan pengiriman email untuk notifikasi yang Anda daftarkan.</li>
+      <li><strong>PT. Nas Media Indonesia</strong> — sebagai penerbit, untuk pemenuhan pesanan buku cetak.</li>
+      <li><strong>Otoritas hukum</strong> — jika diwajibkan oleh peraturan perundang-undangan yang berlaku di Indonesia.</li>
+    </ul>
+  </div>
+
+  <!-- 04 -->
+  <div id="s4" class="policy-section reveal">
+    <p class="section-num">04</p>
+    <h2 class="section-heading">Cookies dan Teknologi Pelacakan</h2>
+    <p class="policy-body">Situs ini dapat menggunakan cookies — file teks kecil yang disimpan di perangkat Anda — untuk meningkatkan pengalaman penelusuran dan menganalisis lalu lintas situs secara anonim.</p>
+    <p class="policy-body">Anda dapat mengatur browser Anda untuk menolak cookies, namun beberapa fungsi situs mungkin tidak bekerja optimal jika cookies dinonaktifkan.</p>
+  </div>
+
+  <!-- 05 -->
+  <div id="s5" class="policy-section reveal">
+    <p class="section-num">05</p>
+    <h2 class="section-heading">Keamanan Data</h2>
+    <p class="policy-body">Kami mengambil langkah-langkah yang wajar untuk melindungi informasi pribadi Anda dari akses, penggunaan, atau pengungkapan yang tidak sah. Namun, tidak ada metode transmisi data melalui internet yang 100% aman.</p>
+    <div class="highlight-box">
+      <p>Jika Anda mencurigai adanya pelanggaran keamanan terkait data Anda, segera hubungi kami melalui kontak yang tersedia di bagian bawah halaman ini.</p>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <div id="s6" class="policy-section reveal">
+    <p class="section-num">06</p>
+    <h2 class="section-heading">Hak Anda sebagai Pengguna</h2>
+    <p class="policy-body">Sesuai dengan peraturan perlindungan data yang berlaku, Anda memiliki hak untuk:</p>
+    <ul class="policy-list">
+      <li>Mengakses informasi pribadi yang kami simpan tentang Anda.</li>
+      <li>Meminta koreksi atas informasi yang tidak akurat.</li>
+      <li>Meminta penghapusan data Anda dari sistem kami (kecuali jika diperlukan untuk kewajiban hukum).</li>
+      <li>Berhenti berlangganan email kapan saja melalui tautan unsubscribe di setiap email.</li>
+    </ul>
+  </div>
+
+  <!-- 07 -->
+  <div id="s7" class="policy-section reveal">
+    <p class="section-num">07</p>
+    <h2 class="section-heading">Tautan ke Situs Pihak Ketiga</h2>
+    <p class="policy-body">Situs ini mengandung tautan ke situs pihak ketiga seperti Scalev.com, Sampahku.com, dan WhatsApp. Kebijakan Privasi ini hanya berlaku untuk situs ini. Kami tidak bertanggung jawab atas praktik privasi situs-situs tersebut dan menyarankan Anda membaca kebijakan privasi masing-masing.</p>
+  </div>
+
+  <!-- 08 -->
+  <div id="s8" class="policy-section reveal">
+    <p class="section-num">08</p>
+    <h2 class="section-heading">Perubahan Kebijakan Privasi</h2>
+    <p class="policy-body">Kami berhak memperbarui Kebijakan Privasi ini sewaktu-waktu. Perubahan akan berlaku segera setelah dipublikasikan di halaman ini. Kami menyarankan Anda meninjau halaman ini secara berkala.</p>
+  </div>
+
+  <!-- 09 Kontak -->
+  <div id="s9" class="reveal">
+    <div class="contact-box">
+      <p class="eyebrow">09 · Hubungi Kami</p>
+      <h3>Pertanyaan tentang privasi?</h3>
+      <p>Jika Anda memiliki pertanyaan, keberatan, atau permintaan terkait data pribadi Anda, silakan hubungi kami melalui:</p>
+      <a href="https://wa.me/628114220170?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20kebijakan%20privasi%20Waste%20Management%20Genesis." target="_blank" rel="noopener" class="contact-link">
+        Hubungi via WhatsApp →
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="page-footer">
+  <p>© 2026 Waste Management Genesis · ISBN 978-634-296-127-8</p>
+  <p>No. HAKI 001206565 · Diterbitkan oleh PT. Nas Media Indonesia · Anggota IKAPI</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

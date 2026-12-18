@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner Program — Waste Management Genesis</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0f0f0d;
+      --paper: #f9f7f2;
+      --cream: #f0ece1;
+      --moss: #3d5a3e;
+      --earth: #8b6914;
+      --earth-light: #c4972a;
+      --rust: #9b3a1a;
+      --mist: #e8e4d9;
+      --grey: #7a7670;
+      --accent: #1a472a;
+      --gold: #c4972a;
+      --gold-light: #e8c15a;
+    }
+
+    /* ── RESET & BASE ── */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      /* Paksa full-width di dalam container Mayar */
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden;
+    }
+
+    /* Override container Mayar yang membatasi lebar */
+    html,
+    body {
+      width: 100vw !important;
+      min-width: 100% !important;
+    }
+
+    section,
+    .block {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
+    .inner {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── EYEBROW ── */
+    .eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .eyebrow.dark {
+      color: var(--earth);
+    }
+
+    .eyebrow.dark::before {
+      background: var(--earth);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      width: 100%;
+      padding: 56px 0 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(196, 151, 42, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero .inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(196, 151, 42, 0.3);
+      background: rgba(196, 151, 42, 0.06);
+      padding: 8px 16px;
+      border-radius: 2px;
+      margin-bottom: 28px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.3;
+        transform: scale(1.5);
+      }
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title .gold {
+      color: var(--gold);
+    }
+
+    .hero-title .dim {
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .hero-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 36px;
+    }
+
+    /* Commission box */
+    .comm-box {
+      background: linear-gradient(135deg, rgba(196, 151, 42, 0.14), rgba(196, 151, 42, 0.05));
+      border: 1px solid rgba(196, 151, 42, 0.35);
+      padding: 28px 24px 20px;
+      border-radius: 3px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comm-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .comm-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .comm-pct sup {
+      font-size: 32px;
+      vertical-align: super;
+    }
+
+    .comm-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.35);
+      margin: 4px 0 10px;
+    }
+
+    .comm-rp {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .hero-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 24px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 24px rgba(196, 151, 42, 0.3);
+    }
+
+    .hero-btn:hover {
+      background: var(--gold-light);
+    }
+
+    /* ── NUMBERS BAR ── */
+    .numbar {
+      background: var(--gold);
+      width: 100%;
+      padding: 0;
+    }
+
+    .numbar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(15, 15, 13, 0.1);
+    }
+
+    .numbar-item {
+      background: var(--gold);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .numbar-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .numbar-desc {
+      font-size: 11px;
+      color: rgba(15, 15, 13, 0.55);
+      line-height: 1.35;
+    }
+
+    /* ── SECTION GENERIC ── */
+    .section {
+      width: 100%;
+      padding: 56px 0;
+    }
+
+    .section.bg-cream {
+      background: var(--cream);
+    }
+
+    .section.bg-ink {
+      background: var(--ink);
+    }
+
+    .section.bg-paper {
+      background: var(--paper);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--moss);
+    }
+
+    .section-title.light {
+      color: #fff;
+    }
+
+    .section-title.light em {
+      color: var(--gold-light);
+    }
+
+    .section-body {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.85;
+      margin-bottom: 32px;
+    }
+
+    .section-body.light {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ── WHY CARDS ── */
+    .why-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .why-card {
+      background: var(--cream);
+      padding: 24px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border: 1px solid transparent;
+      transition: border-color 0.2s;
+      position: relative;
+    }
+
+    .why-card::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s ease;
+    }
+
+    .why-card:hover::after {
+      transform: scaleY(1);
+    }
+
+    .why-card:hover {
+      border-color: var(--mist);
+    }
+
+    .why-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      background: var(--paper);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--mist);
+    }
+
+    .why-info {}
+
+    .why-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .why-text {
+      font-size: 13px;
+      color: var(--grey);
+      line-height: 1.75;
+    }
+
+    /* ── TIER CARDS ── */
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tier-card {
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 24px;
+      position: relative;
+      transition: border-color 0.3s;
+    }
+
+    .tier-card.featured {
+      border-color: var(--gold);
+      background: rgba(196, 151, 42, 0.05);
+    }
+
+    .tier-card:hover {
+      border-color: rgba(196, 151, 42, 0.35);
+    }
+
+    .tier-featured-tag {
+      position: absolute;
+      top: -1px;
+      right: 16px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: 'DM Mono', monospace;
+      font-size: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 0 0 3px 3px;
+    }
+
+    .tier-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+
+    .tier-left {}
+
+    .tier-badge-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .t1 .tier-badge-pill {
+      background: rgba(139, 105, 20, 0.2);
+      color: #b89040;
+    }
+
+    .t2 .tier-badge-pill {
+      background: rgba(192, 192, 192, 0.15);
+      color: #c0c0c0;
+    }
+
+    .t3 .tier-badge-pill {
+      background: rgba(196, 151, 42, 0.2);
+      color: var(--gold);
+    }
+
+    .t4 .tier-badge-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e8e8e8;
+    }
+
+    .tier-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tier-range {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: 4px;
+    }
+
+    .tier-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .tier-pct {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .t1 .tier-pct {
+      color: #b89040;
+    }
+
+    .t2 .tier-pct {
+      color: #c0c0c0;
+    }
+
+    .t3 .tier-pct {
+      color: var(--gold);
+    }
+
+    .t4 .tier-pct {
+      color: #d4eaff;
+    }
+
+    .tier-pct-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: 2px;
+    }
+
+    .tier-earn-box {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tier-earn-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .tier-earn-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tier-perks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tier-perks li {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+
+    .tier-perks li::before {
+      content: '→';
+      color: var(--gold);
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tier-note {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border: 1px solid rgba(196, 151, 42, 0.2);
+      border-radius: 2px;
+      background: rgba(196, 151, 42, 0.04);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .tier-note-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .tier-note-text {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      line-height: 1.7;
+    }
+
+    .tier-note-text strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      counter-reset: steps;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--mist);
+      counter-increment: steps;
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--mist);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .step-item:hover .step-num {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .step-body {}
+
+    .step-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      margin-top: 8px;
+    }
+
+    .step-text {
+      font-size: 13px;
+      color: var(--grey);
+      line-height: 1.75;
+    }
+
+    /* ── COUPON SECTION ── */
+    .coupon-intro-text {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .coupon-intro-text strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Formula box */
+    .formula-box {
+      background: var(--cream);
+      border: 1px solid var(--mist);
+      border-left: 4px solid var(--gold);
+      padding: 20px;
+      margin-bottom: 24px;
+      border-radius: 2px;
+    }
+
+    .formula-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--earth);
+      margin-bottom: 14px;
+    }
+
+    .formula-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 13px;
+      color: var(--grey);
+      border-bottom: 1px dashed var(--mist);
+      gap: 8px;
+    }
+
+    .formula-row:last-child {
+      border-bottom: none;
+    }
+
+    .formula-row .fkey {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--ink);
+    }
+
+    .formula-row .fval {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--moss);
+      text-align: right;
+    }
+
+    .formula-row.fresult {
+      border-top: 2px solid var(--mist);
+      padding-top: 12px;
+      border-bottom: none;
+    }
+
+    .formula-row.fresult .fval {
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    /* Coupon cards — vertical stack */
+    .coupon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 20px;
+    }
+
+    .coupon-card {
+      border: 1px solid var(--mist);
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .coupon-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .coupon-head {
+      background: var(--cream);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--mist);
+      gap: 12px;
+    }
+
+    .coupon-code {
+      font-family: 'DM Mono', monospace;
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(26, 71, 42, 0.07);
+      border: 1px solid rgba(26, 71, 42, 0.15);
+      padding: 5px 12px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .coupon-meaning {
+      font-size: 11px;
+      color: var(--grey);
+      font-style: italic;
+    }
+
+    .coupon-disc {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--rust);
+      line-height: 1;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .coupon-disc small {
+      font-size: 12px;
+      color: var(--grey);
+      font-weight: 300;
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      text-align: center;
+    }
+
+    .coupon-body {
+      background: var(--paper);
+      padding: 16px 20px;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 13px;
+      color: var(--grey);
+      border-bottom: 1px solid var(--mist);
+      gap: 8px;
+    }
+
+    .calc-row:last-child {
+      border-bottom: none;
+    }
+
+    .calc-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-orig {
+      background: var(--mist);
+    }
+
+    .dot-disc {
+      background: var(--rust);
+    }
+
+    .dot-comm {
+      background: var(--gold);
+    }
+
+    .dot-save {
+      background: var(--moss);
+    }
+
+    .calc-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .calc-row.highlight {
+      background: rgba(196, 151, 42, 0.06);
+      margin: 0 -20px;
+      padding: 10px 20px;
+      border-bottom: none;
+      border-top: 1px solid rgba(196, 151, 42, 0.2);
+      margin-top: 4px;
+    }
+
+    .calc-row.highlight .calc-label-wrap {
+      color: var(--earth);
+      font-weight: 500;
+    }
+
+    .calc-row.highlight .calc-val {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    /* Coupon notes */
+    .coupon-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cnote {
+      background: var(--cream);
+      border: 1px solid var(--mist);
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border-radius: 2px;
+    }
+
+    .cnote-icon {
+      font-size: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .cnote-text {
+      font-size: 12px;
+      color: var(--grey);
+      line-height: 1.7;
+    }
+
+    .cnote-text strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ── CHANNELS ── */
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .channel-item {
+      background: var(--paper);
+      border: 1px solid var(--mist);
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+
+    .channel-item:hover {
+      border-color: var(--moss);
+    }
+
+    .ch-icon {
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      background: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--mist);
+    }
+
+    .ch-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .ch-desc {
+      font-size: 12px;
+      color: var(--grey);
+      line-height: 1.65;
+    }
+
+    /* ── FAQ ── */
+    .faq-list {
+      margin-top: 8px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--mist);
+    }
+
+    .faq-q {
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      cursor: pointer;
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      font-weight: 700;
+      gap: 12px;
+      transition: color 0.2s;
+      user-select: none;
+      line-height: 1.3;
+    }
+
+    .faq-q:hover {
+      color: var(--moss);
+    }
+
+    .faq-arrow {
+      font-size: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+      font-family: 'DM Mono', monospace;
+      font-style: normal;
+      margin-top: 2px;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(90deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 400px;
+      padding-bottom: 18px;
+    }
+
+    .faq-a p {
+      font-size: 14px;
+      color: var(--grey);
+      line-height: 1.85;
+    }
+
+    .faq-a strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* ── FINAL CTA ── */
+    .final {
+      background: var(--accent);
+      width: 100%;
+      padding: 64px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% 110%, rgba(196, 151, 42, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .final .inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .final-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .final-sub {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+
+    .final-earn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(196, 151, 42, 0.1);
+      border: 1px solid rgba(196, 151, 42, 0.3);
+      padding: 12px 20px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .final-earn-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .final-earn-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .final-btn {
+      display: block;
+      width: 100%;
+      padding: 18px 24px;
+      background: var(--gold);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 24px rgba(196, 151, 42, 0.25);
+      margin-bottom: 12px;
+    }
+
+    .final-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .final-note {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--mist);
+      margin: 0;
+    }
+
+    .divider.dark {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ══════════════════════════════════════════
+       DESKTOP RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media (min-width: 768px) {
+      .inner { max-width: 720px; padding: 0 40px; }
+      .numbar-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .inner { max-width: 960px; padding: 0 48px; }
+
+      /* Hero */
+      .hero { padding: 80px 0 64px; }
+      .hero-title { font-size: 56px; }
+
+      /* Numbar full 4-col */
+      .numbar-grid { grid-template-columns: repeat(4, 1fr); }
+
+      /* Tier cards — 3 columns */
+      .tier-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+
+      /* Why grid — 2 columns */
+      .why-grid { grid-template-columns: 1fr 1fr; }
+
+      /* Steps — 2 columns */
+      .steps-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      /* FAQ — 2 columns */
+      .faq-list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        align-items: start;
+      }
+
+      /* Section padding */
+      .section { padding: 80px 0; }
+      .section-title { font-size: 36px; }
+    }
+
+    @media (min-width: 1280px) {
+      .inner { max-width: 1120px; padding: 0 60px; }
+      .hero-title { font-size: 64px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="inner">
+      <div class="hero-badge">Partner Program · Waste Management Genesis</div>
+      <h1 class="hero-title">
+        Tebarkan.<br>
+        <span class="gold">Tumbuhkan.</span><br>
+        <span class="dim">Tularkan.</span>
+      </h1>
+      <p class="hero-sub">Misi nyata. Aksi tumbuh. Manfaat berlipat.</p>
+      <div class="comm-box">
+        <div class="comm-pct">45<sup>%</sup></div>
+        <div class="comm-label">Komisi per penjualan terverifikasi</div>
+        <div class="comm-rp">= Rp 67.275 per buku terjual</div>
+      </div>
+      <a href="https://web.mayar.id/sign-in/referral/IbYvxIq" target="_blank" rel="noopener" class="hero-btn">
+        Daftar Sekarang via Mayar.id →
+      </a>
+    </div>
+  </section>
+
+  <!-- ── NUMBERS BAR ── -->
+  <div class="numbar">
+    <div class="numbar-grid">
+      <div class="numbar-item">
+        <div class="numbar-val">45%</div>
+        <div class="numbar-desc">Komisi dasar semua partner</div>
+      </div>
+      <div class="numbar-item">
+        <div class="numbar-val">Rp 67.275</div>
+        <div class="numbar-desc">Per 1 buku terjual</div>
+      </div>
+      <div class="numbar-item">
+        <div class="numbar-val">30 Hari</div>
+        <div class="numbar-desc">Cookie tracking aktif</div>
+      </div>
+      <div class="numbar-item">
+        <div class="numbar-val">Bulanan</div>
+        <div class="numbar-desc">Jadwal pembayaran</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MENGAPA BERGABUNG ── -->
+  <section class="section bg-paper reveal">
+    <div class="inner">
+      <div class="eyebrow dark">Mengapa Bergabung</div>
+      <h2 class="section-title">Bukan sekadar afiliasi.<br><em>Ini misi bersama.</em></h2>
+      <p class="section-body">Waste Management Genesis menyentuh isu yang relevan bagi jutaan orang — dari aktivis
+        lingkungan, mahasiswa, ASN, hingga ibu rumah tangga. Audiens Anda sudah ada.</p>
+      <div class="why-list">
+        <div class="why-card">
+          <div class="why-icon">💰</div>
+          <div class="why-info">
+            <div class="why-title">Komisi Tertinggi di Kelasnya</div>
+            <p class="why-text">45% per penjualan adalah angka sangat kompetitif di industri penerbitan digital. 10 buku
+              terjual = Rp 672.750 masuk kantong Anda.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📈</div>
+          <div class="why-info">
+            <div class="why-title">Produk yang Mudah Dijual</div>
+            <p class="why-text">Topik lingkungan & keberlanjutan sedang naik daun. Relevan untuk semua kalangan —
+              pelajar, profesional, aktivis, komunitas PKK.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔗</div>
+          <div class="why-info">
+            <div class="why-title">Tracking Transparan</div>
+            <p class="why-text">Setiap klik dan konversi tercatat otomatis via Mayar.id. Dashboard real-time, laporan
+              jelas, pembayaran tepat waktu setiap bulan.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🌿</div>
+          <div class="why-info">
+            <div class="why-title">Materi Promosi Tersedia</div>
+            <p class="why-text">Caption IG, thread Twitter, skrip TikTok/YouTube, hingga banner digital resolusi tinggi
+              siap pakai untuk Anda.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎯</div>
+          <div class="why-info">
+            <div class="why-title">Bonus Tier Menggiurkan</div>
+            <p class="why-text">Makin banyak Anda menjual, makin besar persentase bonus. Tidak ada batas maksimal
+              penghasilan.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <div class="why-info">
+            <div class="why-title">Support Langsung dari Penulis</div>
+            <p class="why-text">Grup WhatsApp partner aktif, briefing bulanan, update materi konten, respons cepat untuk
+              setiap pertanyaan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TIER ── -->
+  <section class="section bg-ink reveal">
+    <div class="inner">
+      <div class="eyebrow">Struktur Komisi & Bonus Tier</div>
+      <h2 class="section-title light">Semakin aktif,<br><em>semakin besar hasilnya.</em></h2>
+      <p class="section-body light">Semua partner mulai 45%. Capai target penjualan bulanan untuk naik tier dan bonus
+        tambahan di atas komisi dasar.</p>
+
+      <div class="tier-list">
+
+        <div class="tier-card t1">
+          <div class="tier-header">
+            <div class="tier-left">
+              <span class="tier-badge-pill">🌱 Starter</span>
+              <div class="tier-name">Benih</div>
+              <div class="tier-range">1 – 10 penjualan / bulan</div>
+            </div>
+            <div class="tier-right">
+              <div class="tier-pct">45<span style="font-size:18px">%</span></div>
+              <div class="tier-pct-label">komisi</div>
+            </div>
+          </div>
+          <div class="tier-earn-box">
+            <span class="tier-earn-label">Estimasi penghasilan</span>
+            <span class="tier-earn-val">Rp 67K – 673K</span>
+          </div>
+          <ul class="tier-perks">
+            <li>Link afiliasi unik + dashboard real-time</li>
+            <li>Materi promosi dasar</li>
+            <li>Pembayaran tiap bulan</li>
+          </ul>
+        </div>
+
+        <div class="tier-card t2">
+          <div class="tier-header">
+            <div class="tier-left">
+              <span class="tier-badge-pill">🌿 Growth</span>
+              <div class="tier-name">Tunas</div>
+              <div class="tier-range">11 – 30 penjualan / bulan</div>
+            </div>
+            <div class="tier-right">
+              <div class="tier-pct">50<span style="font-size:18px">%</span></div>
+              <div class="tier-pct-label">komisi</div>
+            </div>
+          </div>
+          <div class="tier-earn-box">
+            <span class="tier-earn-label">Estimasi penghasilan</span>
+            <span class="tier-earn-val">Rp 748K – 2,2 Juta</span>
+          </div>
+          <ul class="tier-perks">
+            <li>Semua benefit Starter</li>
+            <li>Materi konten eksklusif</li>
+            <li>Akses grup WhatsApp partner</li>
+          </ul>
+        </div>
+
+        <div class="tier-card t3 featured">
+          <div class="tier-featured-tag">Paling Populer</div>
+          <div class="tier-header">
+            <div class="tier-left">
+              <span class="tier-badge-pill">🌳 Champion</span>
+              <div class="tier-name">Pohon</div>
+              <div class="tier-range">31 – 100 penjualan / bulan</div>
+            </div>
+            <div class="tier-right">
+              <div class="tier-pct">55<span style="font-size:18px">%</span></div>
+              <div class="tier-pct-label">komisi</div>
+            </div>
+          </div>
+          <div class="tier-earn-box">
+            <span class="tier-earn-label">Estimasi penghasilan</span>
+            <span class="tier-earn-val">Rp 2,3 Juta – 8,2 Juta</span>
+          </div>
+          <ul class="tier-perks">
+            <li>Semua benefit Tunas</li>
+            <li>Review & live session bersama penulis</li>
+            <li>Co-promotion di media sosial penulis</li>
+          </ul>
+        </div>
+
+        <div class="tier-card t4">
+          <div class="tier-header">
+            <div class="tier-left">
+              <span class="tier-badge-pill">🏆 Elite</span>
+              <div class="tier-name">Hutan</div>
+              <div class="tier-range">100+ penjualan / bulan</div>
+            </div>
+            <div class="tier-right">
+              <div class="tier-pct">60<span style="font-size:18px">%</span></div>
+              <div class="tier-pct-label">komisi</div>
+            </div>
+          </div>
+          <div class="tier-earn-box">
+            <span class="tier-earn-label">Estimasi penghasilan</span>
+            <span class="tier-earn-val">Rp 8,9 Juta – tak terbatas</span>
+          </div>
+          <ul class="tier-perks">
+            <li>Semua benefit Champion</li>
+            <li>Negosiasi komisi custom</li>
+            <li>Kredit nama di edisi mendatang</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="tier-note" style="margin-top:20px">
+        <span class="tier-note-icon">💡</span>
+        <p class="tier-note-text">
+          <strong>Cara kerja tier:</strong> Komisi dasar <strong>45%</strong> berlaku sejak hari pertama. Ketika Anda
+          capai threshold tier lebih tinggi di bulan berjalan, <strong>seluruh penjualan bulan itu dihitung
+            ulang</strong> dengan persentase tier tertinggi yang Anda raih.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CARA KERJA ── -->
+  <section class="section bg-paper reveal">
+    <div class="inner">
+      <div class="eyebrow dark">Cara Kerja</div>
+      <h2 class="section-title">Empat langkah.<br><em>Mulai hari ini.</em></h2>
+      <div class="steps-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Daftar di Mayar.id</div>
+            <p class="step-text">Klik tombol daftar, lengkapi profil Anda di Mayar.id, dan aktifkan program afiliasi
+              Waste Management Genesis.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Dapatkan Link Unik</div>
+            <p class="step-text">Anda mendapatkan link afiliasi personal yang melacak setiap klik dan penjualan dari
+              Anda secara otomatis.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Promosikan</div>
+            <p class="step-text">Bagikan di mana saja — Instagram, TikTok, YouTube, blog, WhatsApp, podcast. Semua
+              channel valid dan dihitung.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Terima Komisi</div>
+            <p class="step-text">Setiap penjualan dari link Anda mengkredit komisi ke akun Mayar Anda. Cairkan sesuai
+              jadwal pembayaran bulanan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── KUPON DISKON ── -->
+  <section class="section bg-paper reveal">
+    <div class="inner">
+      <div class="eyebrow dark">Kupon Diskon Partner</div>
+      <h2 class="section-title">Senjata konversi Anda.<br><em>Gratis, untuk semua partner.</em></h2>
+
+      <p class="coupon-intro-text">Sebagai partner, Anda mendapatkan <strong>tiga kupon diskon eksklusif</strong> yang
+        bisa Anda bagikan ke calon pembeli. Ketika mereka ragu, kupon ini yang menutup penjualan.</p>
+      <p class="coupon-intro-text"><strong>Komisi Anda tetap 45% dari harga setelah diskon.</strong> Diskon pembeli dan
+        komisi Anda berjalan berdampingan — saling menguntungkan.</p>
+
+      <div class="formula-box">
+        <div class="formula-label">📐 Contoh — Kupon SEIMBANG (10%)</div>
+        <div class="formula-row">
+          <span class="fkey">Harga asli</span>
+          <span class="fval">Rp 149.500</span>
+        </div>
+        <div class="formula-row">
+          <span class="fkey">Diskon 10%</span>
+          <span class="fval" style="color:var(--rust)">− Rp 14.950</span>
+        </div>
+        <div class="formula-row">
+          <span class="fkey">Harga bayar pembeli</span>
+          <span class="fval">Rp 134.550</span>
+        </div>
+        <div class="formula-row">
+          <span class="fkey">Komisi Anda (45%)</span>
+          <span class="fval">= Rp 60.548</span>
+        </div>
+        <div class="formula-row fresult">
+          <span class="fkey" style="color:var(--earth);font-weight:500">Yang Anda terima</span>
+          <span class="fval">Rp 60.548 ✓</span>
+        </div>
+      </div>
+
+      <div class="coupon-list">
+
+        <div class="coupon-card">
+          <div class="coupon-head">
+            <div>
+              <span class="coupon-code">SEIMBANG</span>
+              <span class="coupon-meaning">Keseimbangan alam & konsumsi</span>
+            </div>
+            <div class="coupon-disc">10<sup style="font-size:14px">%</sup><small>diskon</small></div>
+          </div>
+          <div class="coupon-body">
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-orig"></span>Harga normal</span>
+              <span class="calc-val" style="color:var(--grey);text-decoration:line-through;font-size:12px">Rp
+                149.500</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-disc"></span>Harga setelah diskon</span>
+              <span class="calc-val">Rp 134.550</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-save"></span>Hemat pembeli</span>
+              <span class="calc-val" style="color:var(--rust)">Rp 14.950</span>
+            </div>
+            <div class="calc-row highlight">
+              <span class="calc-label-wrap">💰 Komisi Anda (45%)</span>
+              <span class="calc-val">Rp 60.548</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coupon-card">
+          <div class="coupon-head">
+            <div>
+              <span class="coupon-code">SINERGI</span>
+              <span class="coupon-meaning">Sinergi teknologi & kearifan lokal</span>
+            </div>
+            <div class="coupon-disc">15<sup style="font-size:14px">%</sup><small>diskon</small></div>
+          </div>
+          <div class="coupon-body">
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-orig"></span>Harga normal</span>
+              <span class="calc-val" style="color:var(--grey);text-decoration:line-through;font-size:12px">Rp
+                149.500</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-disc"></span>Harga setelah diskon</span>
+              <span class="calc-val">Rp 127.075</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-save"></span>Hemat pembeli</span>
+              <span class="calc-val" style="color:var(--rust)">Rp 22.425</span>
+            </div>
+            <div class="calc-row highlight">
+              <span class="calc-label-wrap">💰 Komisi Anda (45%)</span>
+              <span class="calc-val">Rp 57.184</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="coupon-card">
+          <div class="coupon-head">
+            <div>
+              <span class="coupon-code">SELARAS</span>
+              <span class="coupon-meaning">Selaras dengan siklus alam</span>
+            </div>
+            <div class="coupon-disc">20<sup style="font-size:14px">%</sup><small>diskon</small></div>
+          </div>
+          <div class="coupon-body">
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-orig"></span>Harga normal</span>
+              <span class="calc-val" style="color:var(--grey);text-decoration:line-through;font-size:12px">Rp
+                149.500</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-disc"></span>Harga setelah diskon</span>
+              <span class="calc-val">Rp 119.600</span>
+            </div>
+            <div class="calc-row">
+              <span class="calc-label-wrap"><span class="dot dot-save"></span>Hemat pembeli</span>
+              <span class="calc-val" style="color:var(--rust)">Rp 29.900</span>
+            </div>
+            <div class="calc-row highlight">
+              <span class="calc-label-wrap">💰 Komisi Anda (45%)</span>
+              <span class="calc-val">Rp 53.820</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="coupon-notes">
+        <div class="cnote">
+          <span class="cnote-icon">🎯</span>
+          <div class="cnote-text">
+            <strong>Strategi:</strong> Pakai <strong>SEIMBANG</strong> untuk promosi standar. <strong>SINERGI</strong>
+            untuk konten panjang (YouTube/blog). Simpan <strong>SELARAS</strong> untuk flash sale atau closing yang
+            butuh dorongan ekstra.
+          </div>
+        </div>
+        <div class="cnote">
+          <span class="cnote-icon">⚠️</span>
+          <div class="cnote-text">
+            <strong>Penting:</strong> Kupon hanya berlaku untuk pembelian melalui link afiliasi Anda yang terdaftar di
+            Mayar.id.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── CHANNELS ── -->
+  <section class="section bg-cream reveal">
+    <div class="inner">
+      <div class="eyebrow dark">Channel yang Diperbolehkan</div>
+      <h2 class="section-title">Promosikan di mana<br><em>audiens Anda berada.</em></h2>
+      <p class="section-body">Semua channel valid. Gunakan yang paling kuat dan paling nyaman bagi Anda.</p>
+      <div class="channel-list">
+        <div class="channel-item">
+          <div class="ch-icon">📸</div>
+          <div>
+            <div class="ch-name">Instagram & TikTok</div>
+            <p class="ch-desc">Reels, story, konten edukasi sampah dengan link di bio.</p>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="ch-icon">▶️</div>
+          <div>
+            <div class="ch-name">YouTube</div>
+            <p class="ch-desc">Review mendalam atau vlog lingkungan dengan link di deskripsi.</p>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="ch-icon">✍️</div>
+          <div>
+            <div class="ch-name">Blog & Website</div>
+            <p class="ch-desc">Artikel review atau konten SEO untuk traffic organik jangka panjang.</p>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="ch-icon">💬</div>
+          <div>
+            <div class="ch-name">WhatsApp & Telegram</div>
+            <p class="ch-desc">Broadcast ke komunitas, grup alumni, atau komunitas lingkungan.</p>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="ch-icon">🎙️</div>
+          <div>
+            <div class="ch-name">Podcast & Newsletter</div>
+            <p class="ch-desc">Sponsor episode atau rekomendasi di newsletter komunitas Anda.</p>
+          </div>
+        </div>
+        <div class="channel-item">
+          <div class="ch-icon">🏫</div>
+          <div>
+            <div class="ch-name">Komunitas & Offline</div>
+            <p class="ch-desc">Seminar, kelas online, atau organisasi lingkungan yang Anda ikuti.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── FAQ ── -->
+  <section class="section bg-paper reveal">
+    <div class="faq">
+      <div class="reveal">
+        <p class="section-eyebrow">Pertanyaan Umum</p>
+        <h2 class="section-title">Semua yang perlu<br><em>Anda ketahui.</em></h2>
+      </div>
+      <div class="faq-list reveal">
+
+        <div class="faq-item">
+          <div class="faq-q">Apakah ada biaya untuk bergabung?<span class="faq-arrow">›</span></div>
+          <div class="faq-a">
+            <p><strong>Tidak ada biaya sama sekali.</strong> Pendaftaran afiliasi Waste Management Genesis sepenuhnya
+              gratis. Anda hanya perlu memiliki akun Mayar.id untuk mulai.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Bagaimana cara kerja tracking link afiliasi?<span class="faq-arrow">›</span></div>
+          <div class="faq-a">
+            <p>Setiap partner mendapatkan link unik dari Mayar.id. Link ini <strong>aktif selama 30 hari cookie</strong>
+              — artinya jika seseorang mengklik link Anda dan membeli dalam 30 hari, komisi tetap dihitung untuk Anda
+              meskipun mereka tidak langsung membeli.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Kapan dan bagaimana komisi dibayarkan?<span class="faq-arrow">›</span></div>
+          <div class="faq-a">
+            <p>Komisi dibayarkan <strong>setiap bulan</strong> melalui mekanisme pencairan yang tersedia di Mayar.id
+              (transfer bank). Minimum pencairan mengikuti ketentuan platform Mayar.id.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Apakah saya perlu punya audiens besar untuk bergabung?<span class="faq-arrow">›</span>
+          </div>
+          <div class="faq-a">
+            <p><strong>Tidak perlu.</strong> Kami menerima semua orang — micro-influencer dengan 500 followers, guru,
+              mahasiswa, hingga ibu rumah tangga. Yang penting adalah relevansi audiens Anda dengan topik lingkungan dan
+              keberlanjutan.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Apakah boleh promosi menggunakan iklan berbayar (paid ads)?<span class="faq-arrow">›</span>
+          </div>
+          <div class="faq-a">
+            <p>Diperbolehkan dengan <strong>satu syarat</strong>: iklan berbayar tidak boleh menargetkan keyword nama
+              produk secara langsung ("Waste Management Genesis") untuk menghindari konflik dengan kampanye resmi kami.
+              Selain itu, semua channel paid ads diperbolehkan.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Bagaimana cara naik tier?<span class="faq-arrow">›</span></div>
+          <div class="faq-a">
+            <p>Tier dihitung <strong>otomatis setiap bulan kalender</strong> berdasarkan total penjualan terverifikasi
+              dari link Anda. Tidak perlu mendaftar ulang — sistem Mayar.id akan memperbarui tier Anda secara otomatis
+              dan menghitung ulang seluruh komisi bulan itu dengan persentase tier tertinggi yang Anda capai.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Apakah komisi berkurang jika pembeli pakai kupon diskon?<span class="faq-arrow">›</span>
+          </div>
+          <div class="faq-a">
+            <p>Komisi <strong>tidak berkurang secara semena-mena</strong> — tetap 45%, namun dihitung dari harga setelah
+              diskon. Contoh: kupon SELARAS (20%) → harga jadi Rp 119.600 → komisi Anda Rp 53.820. Ini tetap angka yang
+              sangat kompetitif, dan kupon justru <strong>meningkatkan peluang pembeli jadi membeli</strong>, sehingga
+              volume penjualan Anda bisa lebih tinggi.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Bolehkah saya membuat kupon atau diskon sendiri?<span class="faq-arrow">›</span></div>
+          <div class="faq-a">
+            <p><strong>Tidak diperbolehkan</strong> membuat kupon di luar tiga yang sudah disediakan (SEIMBANG, SINERGI,
+              SELARAS). Hal ini untuk menjaga konsistensi harga dan keadilan antar partner. Jika Anda ingin menawarkan
+              "bonus tambahan" kepada pembeli, Anda bisa melakukannya secara mandiri di luar sistem — misalnya bonus
+              e-book, template, atau konsultasi singkat dari Anda sendiri.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL CTA ── -->
+  <section class="final reveal">
+    <div class="inner">
+      <span class="final-eyebrow">Siap Bergabung?</span>
+      <h2 class="final-title">Mulai hasilkan<br>dari hari ini.</h2>
+      <p class="final-sub">Ribuan orang mencari panduan pengelolaan sampah yang serius. Jadilah jembatan yang
+        menghubungkan mereka — dan dapatkan komisi yang setimpal.</p>
+      <div class="final-earn">
+        <span class="final-earn-label">Komisi mulai dari</span>
+        <span class="final-earn-val">Rp 67.275 / buku</span>
+      </div>
+      <a href="https://web.mayar.id/sign-in/referral/IbYvxIq" target="_blank" rel="noopener" class="final-btn">
+        Daftar Partner Program via Mayar.id →
+      </a>
+      <p class="final-note">Gratis · Tanpa syarat minimal audiens · Bayar bulanan</p>
+    </div>
+  </section>
+
+  <script>
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(el => { if (el.isIntersecting) el.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.querySelectorAll('.faq-q').forEach(q => {
+      q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+  </script>
+  <footer style="text-align:center; padding:20px 20px 24px; border-top:1px solid rgba(255,255,255,0.06);">
+    <p style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.15);">© 2026 Waste Management Genesis · ISBN 978-634-296-127-8 · No. HAKI 001206565 · PT. Nas Media Indonesia</p>
+  </footer>
+
+</body>
+
+</html>

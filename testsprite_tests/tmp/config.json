@@ -1,0 +1,19 @@
+{
+  "status": "commited",
+  "type": "backend",
+  "scope": "codebase",
+  "localEndpoint": "http://127.0.0.1:3001",
+  "loginUser": "test@sampahku.com",
+  "loginPassword": "123456abc",
+  "executionArgs": {
+    "projectName": "waste-management-genesis",
+    "projectPath": "d:\\Ultimate Bizz\\WM Genesis\\waste-management-genesis",
+    "testIds": [],
+    "additionalInstruction": "Testing the backend API: affiliate registration, stats fetching, and click tracking.",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-zkKz_aSTH6fhYd9CmAhAUEmnkpwcLhuUfLG9z989ZD67qgu34D6WaSecuQacG8q_IAfRnk59IgzOrrpnxRf10Kjzq4-4vjaBZ05OsBaXI4m-rnmbCdYvU5PGBv-nXao-tH8"
+    }
+  },
+  "serverPort": 56585
+}
