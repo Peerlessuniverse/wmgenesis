@@ -69,6 +69,30 @@ if (!existingStat) {
   db.prepare("INSERT INTO site_stats (key, value) VALUES ('download_clicks', 18)").run();
 }
 
+// --- ADMIN AUTH MIDDLEWARE (Authorization: Bearer <ADMIN_TOKEN>) ---
+function adminTokenMatches(req: express.Request): boolean | 'unconfigured' {
+  const expected = process.env.ADMIN_TOKEN;
+  if (!expected) return 'unconfigured';
+  const header = req.get('authorization') || '';
+  const m = /^Bearer\s+(.+)$/i.exec(header);
+  if (!m) return false;
+  const a = crypto.createHash('sha256').update(m[1]).digest();
+  const b = crypto.createHash('sha256').update(expected).digest();
+  return crypto.timingSafeEqual(a, b);
+}
+
+function requireAdmin(req: express.Request, res: express.Response, next: express.NextFunction) {
+  const ok = adminTokenMatches(req);
+  if (ok === 'unconfigured') {
+    console.error('[Admin Auth] ADMIN_TOKEN belum diset di env');
+    return res.status(503).json({ success: false, message: 'Admin belum dikonfigurasi di server' });
+  }
+  if (!ok) {
+    return res.status(401).json({ success: false, message: 'Unauthorized' });
+  }
+  next();
+}
+
 // --- MAYAR WEBHOOK (pembayaran masuk) ---
 // Daftarkan di Mayar: https://<domain>/api/webhook/mayar?secret=<MAYAR_WEBHOOK_SECRET>
 function validMayarSecret(provided: unknown): boolean {
@@ -120,7 +144,16 @@ app.post('/api/webhook/mayar', express.json(), (req, res) => {
 });
 
 app.use(express.json({ limit: '10mb' }));
-app.use(express.static(process.cwd()));
+// Jangan pernah menyajikan file sensitif (env, database, source, dependensi) dari root proyek.
+app.use((req, res, next) => {
+  let p = req.path;
+  try { p = decodeURIComponent(p); } catch { return res.status(400).end(); }
+  if (/(^|\/)\.|\.(db|ts|env|sqlite|log)$|^\/(node_modules|testsprite_tests|\.git)|^\/(package(-lock)?\.json|tsconfig\.json|metadata\.json)$/i.test(p)) {
+    return res.status(404).end();
+  }
+  next();
+});
+app.use(express.static(process.cwd(), { dotfiles: 'deny' }));
 
 // --- DOWNLOAD STATS ROUTES ---
 app.get('/api/stats/downloads', (req, res) => {
@@ -266,7 +299,7 @@ app.post('/api/admin/login', (req, res) => {
 // --- PHYSICAL BOOK ORDERS & BATCH MANAGEMENT ROUTES ---
 
 // Reset API Disabled for Security / Continuous Batch Tracking
-app.post('/api/orders/reset', (req, res) => {
+app.post('/api/orders/reset', requireAdmin, (req, res) => {
   return res.status(403).json({
     success: false,
     message: 'Fungsi Reset Batch telah dinonaktifkan demi keamanan data antrean produksi.'
@@ -303,7 +336,8 @@ app.post('/api/orders', (req, res) => {
     let batchNumber = 0;
     let slotNumber = 0;
 
-    if (autoConfirm) {
+    // autoConfirm (langsung PAID) hanya boleh dari admin yang terautentikasi.
+    if (autoConfirm && adminTokenMatches(req) === true) {
       paymentStatus = 'PAID';
       const sumRow = db.prepare("SELECT COALESCE(SUM(quantity), 0) as totalBooks FROM orders WHERE payment_status = 'PAID'").get() as any;
       const currentTotalBooks = sumRow ? sumRow.totalBooks : 0;
@@ -331,7 +365,7 @@ app.post('/api/orders', (req, res) => {
 });
 
 // Admin Confirm Order & Allocate Batch (Cap at 5,000 books / 250 Batches)
-app.post('/api/orders/confirm', (req, res) => {
+app.post('/api/orders/confirm', requireAdmin, (req, res) => {
   const { orderId } = req.body;
   if (!orderId) {
     return res.status(400).json({ success: false, message: 'orderId parameter required' });
@@ -383,7 +417,7 @@ app.post('/api/orders/confirm', (req, res) => {
 });
 
 // Admin Reject Order
-app.post('/api/orders/reject', (req, res) => {
+app.post('/api/orders/reject', requireAdmin, (req, res) => {
   const { orderId, reason = 'Bukti transfer tidak valid' } = req.body;
   if (!orderId) {
     return res.status(400).json({ success: false, message: 'orderId parameter required' });
@@ -405,7 +439,7 @@ app.post('/api/orders/reject', (req, res) => {
 });
 
 // Get List of Orders & Batch Summary with Detailed Metrics
-app.get('/api/orders', (req, res) => {
+app.get('/api/orders', requireAdmin, (req, res) => {
   try {
     const orders = db.prepare('SELECT * FROM orders ORDER BY id DESC').all();
     

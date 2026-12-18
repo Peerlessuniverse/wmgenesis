@@ -560,10 +560,23 @@
     let allAdminOrders = [];
     let currentFilterTab = 'ALL';
 
+    // Semua panggilan API admin membawa token dari login (Authorization: Bearer).
+    async function adminFetch(url, options = {}) {
+      const token = sessionStorage.getItem('wmg_admin_auth') || '';
+      const headers = Object.assign({}, options.headers, { 'Authorization': 'Bearer ' + token });
+      const res = await fetch(url, Object.assign({}, options, { headers }));
+      if (res.status === 401 || res.status === 503) {
+        sessionStorage.removeItem('wmg_admin_auth');
+        const ov = document.getElementById('admin-auth-overlay');
+        if (ov) ov.style.display = 'flex';
+      }
+      return res;
+    }
+
     async function loadAdminData() {
       let apiOrders = [];
       try {
-        const res = await fetch('/api/orders');
+        const res = await adminFetch('/api/orders');
         const data = await res.json();
         if (data.success && data.orders) {
           apiOrders = data.orders;
@@ -774,7 +787,7 @@
 
       let confirmedData = null;
       try {
-        const res = await fetch('/api/orders/confirm', {
+        const res = await adminFetch('/api/orders/confirm', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ orderId: activeModalOrderId })
@@ -828,7 +841,7 @@
       if (!confirm('Apakah Anda yakin ingin MENOLAK bukti transfer pesanan ini?')) return;
 
       try {
-        await fetch('/api/orders/reject', {
+        await adminFetch('/api/orders/reject', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ orderId: activeModalOrderId })
@@ -857,7 +870,7 @@
     async function resetAllBatches() {
       if (!confirm('Apakah Anda yakin ingin mereset SEMUA batch dan antrean pesanan kembali ke 0?')) return;
       try {
-        const res = await fetch('/api/orders/reset', { method: 'POST' });
+        const res = await adminFetch('/api/orders/reset', { method: 'POST' });
         const data = await res.json();
         if (data.success) {
           alert('✅ Semua batch dan antrean pesanan telah berhasil direset ke 0!');
@@ -876,7 +889,7 @@
       if (!name || !phone) return;
 
       try {
-        const res = await fetch('/api/orders', {
+        const res = await adminFetch('/api/orders', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
